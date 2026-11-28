@@ -437,43 +437,28 @@ jobs:
           A1_FORCE_EMAIL: ${{ inputs.send_email }}
         run: |
           python - <<'PY'
-          import json
           import os
-          from datetime import datetime
           from pathlib import Path
-          from zoneinfo import ZoneInfo
 
-          scheduled = (
-              os.environ.get("EVENT_NAME") == "schedule"
-          )
+          event = os.environ.get("EVENT_NAME")
+          print("Event:", event)
 
-          if scheduled:
-              today = datetime.now(
-                  ZoneInfo("America/New_York")
-              ).date().isoformat()
+          # Show the old state file for troubleshooting only.
+          # It no longer controls whether the email is sent.
+          state_path = Path("docs/a1_email_state.json")
+          if state_path.exists():
+              print("Previous email state (info only):")
+              print(state_path.read_text(encoding="utf-8"))
 
-              state_path = Path("docs/a1_email_state.json")
-
-              if state_path.exists():
-                  state = json.loads(
-                      state_path.read_text(encoding="utf-8")
-                  )
-
-                  if state.get("last_sent_date") == today:
-                      print(
-                          "Email decision: SKIP - already sent today"
-                      )
-                      raise SystemExit(0)
-
-              # Scheduled reports may email on weekends,
-              # holidays, or after a delayed start.
-              # Report-quality checks remain enabled.
+          if event == "schedule":
+              # One scheduled run per day = one email per day.
               os.environ["A1_FORCE_EMAIL"] = "true"
-
-              print(
-                  "Daily scheduled email enabled, "
-                  "including weekends and holidays."
-              )
+              print("Email decision: SEND - scheduled daily report")
+          elif os.environ.get("A1_FORCE_EMAIL", "").lower() == "true":
+              print("Email decision: SEND - manual run with send_email on")
+          else:
+              print("Email decision: SKIP - manual run, send_email off")
+              raise SystemExit(0)
 
           import a1_email_sender
           raise SystemExit(a1_email_sender.main())
@@ -495,8 +480,7 @@ jobs:
           SCAN_TIME=$(TZ=America/New_York date +"%Y-%m-%d %H:%M ET")
 
           # 2) Lay the saved docs on top of the LATEST main and push.
-          #    Retries if main moves again. Never fails just because
-          #    someone pushed during the scan.
+          #    Retries if main moves again.
           for attempt in 1 2 3 4 5; do
             echo "Publish attempt ${attempt}..."
 
