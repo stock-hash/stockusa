@@ -487,25 +487,46 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add docs/
-
-          if git diff --cached --quiet; then
-            echo "No generated changes to publish."
-            exit 0
-          fi
-
-          git fetch origin main
-
-          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
-            echo "main changed during this scan."
-            echo "Nothing pushed; rerun from latest main."
-            exit 1
-          fi
+          # 1) Save this run's validated docs outside the repo.
+          SAVED_DOCS="$RUNNER_TEMP/validated_docs"
+          rm -rf "$SAVED_DOCS"
+          cp -a docs "$SAVED_DOCS"
 
           SCAN_TIME=$(TZ=America/New_York date +"%Y-%m-%d %H:%M ET")
 
-          git commit -m "A1 scan: ${SCAN_TIME} - final validated dashboard"
-          git push origin HEAD:main
+          # 2) Lay the saved docs on top of the LATEST main and push.
+          #    Retries if main moves again. Never fails just because
+          #    someone pushed during the scan.
+          for attempt in 1 2 3 4 5; do
+            echo "Publish attempt ${attempt}..."
+
+            git fetch origin main
+            git reset --hard origin/main
+            git clean -fd
+
+            mkdir -p docs
+            cp -a "$SAVED_DOCS/." docs/
+
+            git add -A docs/
+
+            if git diff --cached --quiet; then
+              echo "No generated changes to publish."
+              exit 0
+            fi
+
+            git commit -m "A1 scan: ${SCAN_TIME} - final validated dashboard"
+
+            if git push origin HEAD:main; then
+              echo "Published on attempt ${attempt}."
+              exit 0
+            fi
+
+            echo "main moved again. Retrying in 15 seconds..."
+            sleep 15
+          done
+
+          echo "Could not publish after 5 attempts."
+          exit 1
 
       - name: Final verification summary
         if: steps.scanner.outputs.did_run == 'true'
