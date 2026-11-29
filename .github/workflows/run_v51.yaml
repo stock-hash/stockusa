@@ -1,20 +1,26 @@
 name: Market Scanner v5.6 Fixed
 
+run-name: >-
+  Market Scanner - ${{ (github.event_name == 'schedule' || inputs.send_email) && 'Daily report' || 'Test run' }}
+
 on:
   schedule:
-    # Every day at 2:00 PM Eastern, including weekends and holidays.
+    # BACKUP ONLY. The primary 2:00 PM ET trigger is the external
+    # scheduler calling workflow_dispatch. This backup skips itself
+    # if a Daily report already succeeded today.
     - cron: '5 14 * * *'
       timezone: America/New_York
 
   workflow_dispatch:
     inputs:
       send_email:
-        description: 'Send the dashboard email now (test run)'
+        description: 'Send the dashboard email (Daily report)'
         type: boolean
         default: false
 
 permissions:
   contents: write
+  actions: read
 
 env:
   TZ: America/New_York
@@ -60,24 +66,73 @@ jobs:
         id: market_check
         env:
           EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
         run: |
           python - <<'PY'
+          import json
           import os
+          import subprocess
           from datetime import datetime
           from zoneinfo import ZoneInfo
 
-          now = datetime.now(ZoneInfo("America/New_York"))
+          et = ZoneInfo("America/New_York")
+          now = datetime.now(et)
+          event = os.environ["EVENT_NAME"]
 
-          print("Event:", os.environ["EVENT_NAME"])
+          print("Event:", event)
           print("Actual start time ET:", now.isoformat())
           print("Daily reporting enabled, including weekends and holidays.")
-          print("Market-hours restrictions do not skip this workflow.")
-          print("Market-data freshness is still checked by the report.")
+
+          run = "true"
+
+          # Backup schedule guard: skip if today's Daily report
+          # already succeeded (normally the 2:00 PM external trigger).
+          if event == "schedule":
+              try:
+                  out = subprocess.run(
+                      [
+                          "gh", "run", "list",
+                          "--repo", os.environ["GH_REPO"],
+                          "--workflow", "run_v51.yaml",
+                          "--limit", "40",
+                          "--json",
+                          "databaseId,createdAt,conclusion,displayTitle",
+                      ],
+                      capture_output=True,
+                      text=True,
+                      check=True,
+                  ).stdout
+
+                  for r in json.loads(out):
+                      if str(r.get("databaseId")) == os.environ["CURRENT_RUN_ID"]:
+                          continue
+                      if r.get("conclusion") != "success":
+                          continue
+                      if "Daily report" not in (r.get("displayTitle") or ""):
+                          continue
+                      created = datetime.fromisoformat(
+                          r["createdAt"].replace("Z", "+00:00")
+                      ).astimezone(et)
+                      if created.date() == now.date():
+                          run = "false"
+                          print(
+                              "SKIP: Daily report already succeeded today "
+                              "(run " + str(r["databaseId"]) + " at "
+                              + created.strftime("%I:%M %p ET") + ")."
+                          )
+                          break
+
+                  if run == "true":
+                      print("No successful Daily report today yet. Backup run proceeds.")
+              except Exception as exc:
+                  print("Guard check failed; running anyway:", exc)
 
           with open(
               os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8"
           ) as fh:
-              fh.write("run=true\n")
+              fh.write("run=" + run + "\n")
           PY
 
       - name: Verify uploaded A1 files and Python syntax
@@ -180,8 +235,6 @@ jobs:
         id: scanner
         if: steps.market_check.outputs.run == 'true'
         env:
-          # Disable the older report email.
-          # The final dashboard email is sent after validation.
           SEND_EMAIL_REPORT: 'false'
           FORCE_EMAIL: 'false'
         run: |
@@ -224,12 +277,10 @@ jobs:
 
           for name in required:
               path = docs / name
-
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(
                       "Required output missing or empty: " + str(path)
                   )
-
               if path.suffix == ".json":
                   data[name] = json.loads(
                       path.read_text(encoding="utf-8")
@@ -275,25 +326,16 @@ jobs:
                   + str(changes.get("status"))
               )
 
-          if (
-              changes.get("current_generated_at")
-              != audit["generated_at"]
-          ):
-              raise SystemExit(
-                  "Section 11 is not from this A1 report"
-              )
+          if changes.get("current_generated_at") != audit["generated_at"]:
+              raise SystemExit("Section 11 is not from this A1 report")
 
           baseline = data["a1_comparison_baseline.json"]
 
           if baseline.get("generated_at") != audit["generated_at"]:
-              raise SystemExit(
-                  "Section 11 baseline did not advance"
-              )
+              raise SystemExit("Section 11 baseline did not advance")
 
           ai_bytes = (docs / "a1_ai.json").stat().st_size
-          ai_limit = int(
-              os.environ.get("A1_AI_MAX_BYTES", "26000")
-          )
+          ai_limit = int(os.environ.get("A1_AI_MAX_BYTES", "26000"))
 
           if ai_bytes > ai_limit:
               raise SystemExit("AI payload exceeds byte budget")
@@ -305,18 +347,11 @@ jobs:
                   "Final dashboard version is not ultimate-v1.1-final"
               )
 
-          if (
-              ultimate.get("sector_calculated_fields_complete")
-              is not True
-          ):
-              raise SystemExit(
-                  "Sector Change/Stage join is incomplete"
-              )
+          if ultimate.get("sector_calculated_fields_complete") is not True:
+              raise SystemExit("Sector Change/Stage join is incomplete")
 
           if ultimate.get("trend_strips_rendered_as_html") is not True:
-              raise SystemExit(
-                  "Seven-session strips are escaped"
-              )
+              raise SystemExit("Seven-session strips are escaped")
 
           if ultimate.get("all_prior_html_retained") is not True:
               raise SystemExit(
@@ -331,9 +366,7 @@ jobs:
                   "Ultimate dashboard is smaller than prior report"
               )
 
-          a1_html = (docs / "a1_tables.html").read_text(
-              encoding="utf-8"
-          )
+          a1_html = (docs / "a1_tables.html").read_text(encoding="utf-8")
 
           if len(a1_html.encode("utf-8")) < 5000:
               raise SystemExit("A1 HTML is unexpectedly small")
@@ -353,13 +386,8 @@ jobs:
           escaped_span = chr(38) + "lt;span title="
           backslash_span = chr(92) + "<span title="
 
-          if (
-              escaped_span in a1_html
-              or backslash_span in a1_html
-          ):
-              raise SystemExit(
-                  "Seven-session strip markup is escaped"
-              )
+          if escaped_span in a1_html or backslash_span in a1_html:
+              raise SystemExit("Seven-session strip markup is escaped")
 
           original_html = (
               docs / "TopBottom_Universal.html"
@@ -369,9 +397,7 @@ jobs:
               len(original_html.encode("utf-8")) < 20000
               or ".page.active" not in original_html
           ):
-              raise SystemExit(
-                  "Original dashboard size/CSS audit failed"
-              )
+              raise SystemExit("Original dashboard size/CSS audit failed")
 
           for marker in [
               "renderSummary",
@@ -397,20 +423,13 @@ jobs:
           ]
 
           if not scripts:
-              raise SystemExit(
-                  "No inline dashboard JavaScript found"
-              )
+              raise SystemExit("No inline dashboard JavaScript found")
 
           with tempfile.TemporaryDirectory() as tmp:
               for index, script in enumerate(scripts):
-                  path = Path(tmp) / (
-                      "dashboard_" + str(index) + ".js"
-                  )
+                  path = Path(tmp) / ("dashboard_" + str(index) + ".js")
                   path.write_text(script, encoding="utf-8")
-                  subprocess.run(
-                      ["node", "--check", str(path)],
-                      check=True,
-                  )
+                  subprocess.run(["node", "--check", str(path)], check=True)
 
           print("A1 generated:", audit["generated_at"])
           print(
@@ -438,26 +457,17 @@ jobs:
         run: |
           python - <<'PY'
           import os
-          from pathlib import Path
 
           event = os.environ.get("EVENT_NAME")
           print("Event:", event)
 
-          # Show the old state file for troubleshooting only.
-          # It no longer controls whether the email is sent.
-          state_path = Path("docs/a1_email_state.json")
-          if state_path.exists():
-              print("Previous email state (info only):")
-              print(state_path.read_text(encoding="utf-8"))
-
           if event == "schedule":
-              # One scheduled run per day = one email per day.
               os.environ["A1_FORCE_EMAIL"] = "true"
-              print("Email decision: SEND - scheduled daily report")
+              print("Email decision: SEND - backup scheduled daily report")
           elif os.environ.get("A1_FORCE_EMAIL", "").lower() == "true":
-              print("Email decision: SEND - manual run with send_email on")
+              print("Email decision: SEND - Daily report (send_email on)")
           else:
-              print("Email decision: SKIP - manual run, send_email off")
+              print("Email decision: SKIP - test run, send_email off")
               raise SystemExit(0)
 
           import a1_email_sender
@@ -472,15 +482,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # 1) Save this run's validated docs outside the repo.
           SAVED_DOCS="$RUNNER_TEMP/validated_docs"
           rm -rf "$SAVED_DOCS"
           cp -a docs "$SAVED_DOCS"
 
           SCAN_TIME=$(TZ=America/New_York date +"%Y-%m-%d %H:%M ET")
 
-          # 2) Lay the saved docs on top of the LATEST main and push.
-          #    Retries if main moves again.
           for attempt in 1 2 3 4 5; do
             echo "Publish attempt ${attempt}..."
 
@@ -518,12 +525,9 @@ jobs:
           EMAIL_OUTCOME: ${{ steps.email.outcome }}
         run: |
           echo "Validated dashboard published."
-          echo "Scheduled start target: 2:00 PM Eastern every day."
-          echo "Weekends and holidays are included."
-          echo "There is no workflow market-hours skip."
+          echo "Primary trigger: external scheduler at 2:00 PM ET."
+          echo "Backup: GitHub schedule, skipped if today's report already succeeded."
           echo "Email step outcome: $EMAIL_OUTCOME"
-          echo "Open the email step log for SEND or SKIP details."
-          echo "Power Automate is not required."
 
           if [ "$EMAIL_OUTCOME" = "failure" ]; then
             echo "::warning::Dashboard published, but email failed. Open Send dashboard email."
