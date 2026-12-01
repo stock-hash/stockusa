@@ -7,6 +7,8 @@ on:
   schedule:
     # GitHub-native daily run at 2:05 PM Eastern (EST/EDT).
     # No Microsoft Power Automate or external scheduler is required.
+    # 2:00 PM EDT (18:00 UTC) — fires 2PM Mid-Day Intelligence report
+    - cron: "0 18 * * 1-5"
     - cron: '5 14 * * *'
       timezone: America/New_York
 
