@@ -9,6 +9,8 @@ import re
 from datetime import datetime
 from html import escape, unescape
 from pathlib import Path
+from urllib.parse import quote as _url_quote
+from zoneinfo import ZoneInfo
 
 VERSION = 'evidence-briefing-r2.1'
 SECTORS = {'XLK':'Technology','XLF':'Financials','XLV':'Health Care',
@@ -31,6 +33,28 @@ def number(value):
 
 def text(value):
     return escape(str(value if value is not None else 'Not recorded'))
+
+
+_SYM_RE = re.compile(r'^[A-Z0-9][A-Z0-9.\-]{0,11}$|^\^[A-Z0-9]{1,8}$|^[A-Z]{2,4}-[A-Z]\.?[A-Z]{2,5}$')
+
+
+def quote_url(symbol):
+    """Finviz for US stocks/ETFs; Yahoo Finance for crypto, indices and FX."""
+    s = str(symbol or '').strip().upper()
+    if not s or not _SYM_RE.match(s):
+        return None
+    if s.startswith('^') or s.endswith('-USD') or '=' in s or s.endswith('.NYB'):
+        return 'https://finance.yahoo.com/quote/' + _url_quote(s, safe='')
+    return 'https://finviz.com/quote.ashx?t=' + _url_quote(s, safe='')
+
+
+def link(symbol):
+    """Clickable symbol; invalid or missing values remain escaped plain text."""
+    url = quote_url(symbol)
+    if not url:
+        return text(symbol)
+    return ('<a href="' + escape(url) + '" target="_blank" rel="noopener noreferrer" '
+            'style="color:#0b4f9c;text-decoration:underline;font-weight:bold">' + text(str(symbol).strip()) + '</a>')
 
 
 def fmt(value, unit=''):
@@ -157,7 +181,7 @@ def alert_card(alert, observed):
         reasons = [reasons]
     support = '; '.join(reason_label(x) for x in reasons[:4]) or 'Supporting reasons not recorded'
     body = '<div style="border:1px solid #d8e2eb;border-left:5px solid ' + color + ';padding:12px;margin:10px 0;border-radius:6px">'
-    body += '<h3 style="font-size:16px;margin:0;color:' + color + '">' + text(alert.get('ticker')) + ' | ' + text(alert.get('signal')) + ' | ' + text(alert.get('setup_type')) + '</h3>'
+    body += '<h3 style="font-size:16px;margin:0;color:' + color + '">' + link(alert.get('ticker')) + ' | ' + text(alert.get('signal')) + ' | ' + text(alert.get('setup_type')) + '</h3>'
     body += field('Why flagged', text(support))
     body += field('Recorded confirmation evidence', 'RQG ' + text(alert.get('rqg_score')) + '; confidence score ' + text(alert.get('confidence')) + '; timeframes ' + text(alert.get('mtf_status')) + '; sector ' + text(alert.get('sector')) + ' / ' + text(alert.get('sector_strength')))
     body += field('What conflicts / needs checking', text('; '.join(conflicts(alert))), COLORS['watch'])
@@ -174,7 +198,7 @@ def research_card(row):
     if 'PARTIAL' in str(row.get('daily_status', '')).upper():
         caution += ' Partial-session volume ratio is not full-day volume confirmation.'
     body = '<div style="border:1px solid #cbdcec;border-left:5px solid #145b94;padding:12px;margin:10px 0;border-radius:6px">'
-    body += '<h3 style="margin:0;color:#145b94;font-size:16px">' + text(row.get('ticker')) + ' | Developing daily research</h3>'
+    body += '<h3 style="margin:0;color:#145b94;font-size:16px">' + link(row.get('ticker')) + ' | Developing daily research</h3>'
     components = row.get('score_components') or {}
     supported = [reason_label(k) for k,v in components.items() if number(v) is not None and number(v) > 0]
     body += field('Why on the screen', text('; '.join(supported) or 'Component evidence not recorded') + '; technical score ' + text(row.get('technical_score')) + ' is a heuristic, not a probability.')
@@ -267,7 +291,7 @@ def build(docs):
     research.sort(key=lambda r: (number(r.get('extension_atr')) is None or number(r.get('extension_atr')) > 2, -(number(r.get('technical_score')) or 0), str(r.get('ticker', ''))))
     h = '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><title>A1 Evidence Briefing</title></head><body style="margin:0;background:#edf2f6;color:#243447;font:14px Arial,sans-serif;line-height:1.5"><div style="max-width:760px;margin:0 auto;background:#fff;padding:16px">'
     h += '<div style="background:#12304a;color:#fff;padding:20px;border-radius:8px"><div style="font-size:12px;letter-spacing:1px">A1 | EVIDENCE BRIEFING</div><h1 style="font-size:24px;margin:8px 0">What deserves attention?</h1><p style="margin:0">Evidence. Conflicts. Changes. Full dashboard attached.</p></div>'
-    h += '<p><b>Executive Summary</b> | Engine regime <b>' + text(report.get('regime')) + '</b> | SPY RSI ' + text(report.get('spy_rsi')) + '</p>'
+    h += '<p style="font-size:12px;color:#526273">Briefing generated ' + text(datetime.now(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %I:%M %p ET')) + '. Click any symbol to open Finviz (crypto/indices open on Yahoo Finance).</p>' + '<p><b>Executive Summary</b> | Engine regime <b>' + text(report.get('regime')) + '</b> | SPY RSI ' + text(report.get('spy_rsi')) + '</p>'
     h += table(['Bullish signals','Bearish signals','Blocked setups'], [[text(len(bull)),text(len(bear)),text((report.get('summary') or {}).get('blocked'))]])
     h += '<p style="font-size:11px;color:#526273">Scan started ' + text(report.get('scan_time')) + '; completed ' + text(report.get('completed_at')) + '. Freshness assessed ' + text(metadata.get('freshness_assessed_at')) + '. These are not interchangeable with market-observation times.</p>'
     insights = []
@@ -294,13 +318,13 @@ def build(docs):
         row = sectors.get(ticker, {})
         value = number(row.get('diff'))
         bg = '#e7f4ec' if value is not None and value > 0 else '#fbeaec' if value is not None and value < 0 else '#f2f4f6'
-        rows.append(['<span style="background:'+bg+';padding:3px"><b>'+text(ticker)+'</b></span><br>'+text(SECTORS[ticker]), tone(row.get('diff'),' pp')+'<br><small>change '+text(fmt(row.get('change_pp'),' pp'))+'</small>', text(row.get('stage') or row.get('strength'))+'<br><small>'+text(row.get('latest'))+'</small>'])
+        rows.append(['<span style="background:'+bg+';padding:3px"><b>'+link(ticker)+'</b></span><br>'+text(SECTORS[ticker]), tone(row.get('diff'),' pp')+'<br><small>change '+text(fmt(row.get('change_pp'),' pp'))+'</small>', text(row.get('stage') or row.get('strength'))+'<br><small>'+text(row.get('latest'))+'</small>'])
     h += panel('3. All-sector rotation', table(['Sector','RS vs SPY / change','Stage / observation'], rows) + '<p style="font-size:11px">Relative performance uses the scanner\'s recent window, not a one-day return. Change is versus the prior sector snapshot. Missing comparisons stay missing; zero is a valid value. No flow inference.</p>')
     body = '<p style="font-size:12px">' + text(changes.get('status')) + ' | ' + text(changes.get('previous_generated_at')) + ' to ' + text(changes.get('current_generated_at')) + '. Showing ' + str(len(chosen_events)) + ' of ' + str(len(events)) + ' event objects.</p>'
     if event_warning:
         body += '<p style="background:#fff3d4;padding:9px;color:#785000">' + text(event_warning) + '</p>'
     for event in chosen_events:
-        body += '<div style="border-left:4px solid #1976a3;padding:5px 10px;margin:7px 0"><b>'+text(event.get('ticker'))+' | '+text(event.get('event'))+'</b><br>'+text(event.get('previous'))+' &rarr; '+text(event.get('current'))+'<br><small>'+text(event.get('note'))+'</small></div>'
+        body += '<div style="border-left:4px solid #1976a3;padding:5px 10px;margin:7px 0"><b>'+link(event.get('ticker'))+' | '+text(event.get('event'))+'</b><br>'+text(event.get('previous'))+' &rarr; '+text(event.get('current'))+'<br><small>'+text(event.get('note'))+'</small></div>'
     if not chosen_events:
         body += '<p>' + text(changes.get('message') or 'No renderable event details supplied; do not infer NO_CHANGE.') + '</p>'
     body += '<p style="font-size:11px">An alert no longer returned is not automatically invalidated. FIRST_RUN means a new baseline, not no change. Full Section 11 remains attached.</p>'
@@ -321,18 +345,18 @@ def build(docs):
         body += '<p><b>' + text(group) + '</b> ('+str(len(selected))+' of '+str(len(items))+' shown)</p>'
         for row in selected:
             unit = '' if 'index' in str(row.get('type','')).lower() or row.get('ticker') in ('^VIX','^TNX','DX-Y.NYB') else '$'
-            body += '<p style="margin:5px 0 10px"><b>'+text(row.get('ticker'))+' '+text(fmt(row.get('price'),unit))+'</b> | 20-session '+tone(row.get('return_20d'))+'<br><small>'+text(row.get('timestamp'))+' | '+text(row.get('freshness'))+' | '+text(row.get('basis'))+'</small></p>'
+            body += '<p style="margin:5px 0 10px"><b>'+link(row.get('ticker'))+' '+text(fmt(row.get('price'),unit))+'</b> | 20-session '+tone(row.get('return_20d'))+'<br><small>'+text(row.get('timestamp'))+' | '+text(row.get('freshness'))+' | '+text(row.get('basis'))+'</small></p>'
     body += '<p style="font-size:11px">Price observations and 20-session returns may use different bases. No current-session return is inferred. ETF proxies are not spot prices; index units are not dollars. Relative price moves do not establish money flows.</p>'
     h += panel('5. Cross-asset context', body or '<p>See full attachment for cross-asset observations.</p>')
     options = report.get('options') or {}
     valid_options = [(t,r) for t,r in options.items() if isinstance(r,dict) and not r.get('error')]
     body = '<p><b>Options coverage:</b> '+str(len(valid_options))+' usable chain records / '+str(len(alerts))+' scanner alerts. Selected-expiration volume PCR is not buyer intent or institutional positioning.</p>'
     for ticker,row in valid_options[:2]:
-        body += '<p style="font-size:12px">'+text(ticker)+' PCR '+text(row.get('pcr'))+'; expiry '+text(row.get('expiration'))+'; retrieved '+text(row.get('retrieved_at'))+'. '+text(row.get('quote_timestamp_status'))+'.</p>'
+        body += '<p style="font-size:12px">'+link(ticker)+' PCR '+text(row.get('pcr'))+'; expiry '+text(row.get('expiration'))+'; retrieved '+text(row.get('retrieved_at'))+'. '+text(row.get('quote_timestamp_status'))+'.</p>'
     for group in ('country','tactical'):
         available = [r for r in features if r.get('panel') == group] if complete_research else ai.get(group) or []
         chosen = sorted(available,key=lambda r: (-(number(r.get('technical_score')) or 0),str(r.get('ticker'))))[:2]
-        body += field(group.title()+' research', text('; '.join(str(r.get('ticker'))+' score '+str(r.get('technical_score')) for r in chosen) or 'No rows supplied')+'; full tables attached.')
+        body += field(group.title()+' research', ('; '.join(link(r.get('ticker'))+' score '+text(r.get('technical_score')) for r in chosen) or 'No rows supplied')+'; full tables attached.')
     body += '<p style="font-size:11px">Tactical leveraged/inverse ETFs are daily-reset tools, not ordinary long-term growth holdings.</p>'
     body += field('Index reference coverage', text('; '.join(str(r.get('universe'))+' '+str(r.get('valid'))+'/'+str(r.get('expected'))+' dated '+str(r.get('verified_as_of')) for r in ai.get('coverage') or []) or 'Not supplied')+'. Dated holdings references are not certified current membership.')
     body += field('Theme research (selected)', text('; '.join(str(r.get('theme')) for r in (ai.get('themes') or [])[:3]) or 'No theme map supplied')+'. Hypotheses only; fundamental quality not established.')
