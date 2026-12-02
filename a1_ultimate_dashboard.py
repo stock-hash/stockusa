@@ -5,6 +5,8 @@ full report as an appendix. No scanner signal, score, price, baseline or trading
 threshold is modified. Opportunity rank is a heuristic display ordering, not a probability.
 """
 import json, math, os, re
+from urllib.parse import quote as _url_quote
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from datetime import datetime, timezone
 from html import escape
@@ -34,6 +36,48 @@ def pp(v):return 'Not supplied' if num(v) is None else '{:+.2f} pp'.format(float
 def score(v):return 'N/A' if num(v) is None else str(int(float(v)))
 def fixed(v,d=2):return 'Not supplied' if num(v) is None else '{:.{}f}'.format(float(v),d)
 def day(v):return 'Not supplied' if not v else str(v)[:10]
+# ---------- ticker links + price timestamps (presentation only) ----------
+_ET=ZoneInfo('America/New_York')
+_SYM_RE=re.compile(r'^[A-Z0-9][A-Z0-9.\-]{0,11}$|^\^[A-Z0-9]{1,8}$|^[A-Z]{2,4}-[A-Z]\.?[A-Z]{2,5}$')
+def quote_url(t):
+ """Finviz for US stocks/ETFs; Yahoo Finance for crypto, indices and FX (Finviz has no pages for them)."""
+ t=str(t or '').strip().upper()
+ if not t or not _SYM_RE.match(t):return None
+ if t.startswith('^') or t.endswith('-USD') or '=' in t or t in INDEX_SYMBOLS or t.endswith('.NYB'):
+  return 'https://finance.yahoo.com/quote/'+_url_quote(t,safe='')
+ return 'https://finviz.com/quote.ashx?t='+_url_quote(t,safe='')
+def link(t):
+ """Clickable symbol. Unknown/invalid values stay plain escaped text."""
+ if t is None or t=='':return e(t)
+ url=quote_url(t)
+ if not url:return e(t)
+ return '<a href="{0}" target="_blank" rel="noopener noreferrer" style="color:#0B4F9C;text-decoration:underline;font-weight:700">{1}</a>'.format(e(url),e(str(t).strip()))
+def et_time(v):
+ """Show a price/bar timestamp in Eastern Time when parseable; otherwise the raw supplied value."""
+ if v is None or v=='':return 'Not supplied'
+ s=str(v).strip()
+ try:
+  dt=datetime.fromisoformat(s.replace('Z','+00:00'))
+ except ValueError:
+  return s
+ if dt.tzinfo is None:
+  return s[:10] if dt.hour==0 and dt.minute==0 and dt.second==0 else s
+ return dt.astimezone(_ET).strftime('%Y-%m-%d %I:%M %p ET')
+def alert_time(r):
+ r=r or {}
+ return r.get('time') or r.get('alert_time') or (r.get('rqg_details') or {}).get('latest')
+def link_known_cells(html,known):
+ """Link appendix table cells whose ENTIRE text is a symbol seen in this report."""
+ def sub(m):
+  sym=m.group(3).strip()
+  if sym.upper() not in known or not quote_url(sym):return m.group(0)
+  return m.group(1)+m.group(2)+link(sym)+m.group(4)+m.group(5)
+ html=re.sub(r'(<td\b[^>]*>)(\s*)([A-Za-z0-9.^=\-]{1,15})(\s*)(</td>)',sub,html)
+ def subb(m):
+  sym=m.group(2)
+  if sym.upper() not in known or not quote_url(sym):return m.group(0)
+  return m.group(1)+link(sym)+m.group(3)
+ return re.sub(r'(<td\b[^>]*>\s*<b>)([A-Za-z0-9.^=\-]{1,15})(</b>)',subb,html)
 def atomic(path,text):
  p=Path(path);tmp=p.with_name(p.name+'.ultimate_tmp');tmp.write_text(text,encoding='utf-8');tmp.replace(p)
 def atomic_json(path,obj):atomic(path,json.dumps(obj,default=str,allow_nan=False,separators=(',',':')))
@@ -126,7 +170,9 @@ def trend_strip(history):
   color=C['green2'] if i and x>=closes[i-1] else C['red2']
   blocks.append('<span title="{0}" style="display:inline-block;width:10px;height:{1}px;background:{2};margin-right:2px;vertical-align:bottom"></span>'.format(e(x),6+level*3,color))
  change=(closes[-1]/closes[0]-1)*100 if closes[0] else None
- return ''.join(blocks)+' <b style="color:{0}">{1}</b>'.format(C['green2'] if change is not None and change>=0 else C['red2'],pct(change))
+ last=(history or {}).get('dates') or []
+ thru=' <span style="font-size:10px;color:{0}">thru {1}</span>'.format(C['muted'],e(str(last[-1])[:10])) if last else ''
+ return ''.join(blocks)+' <b style="color:{0}">{1}</b>'.format(C['green2'] if change is not None and change>=0 else C['red2'],pct(change))+thru
 
 # ---------- ranking ----------
 def mtf_count(r):
@@ -173,6 +219,7 @@ def build(docs_dir):
  improving=[r for r in features if r.get('panel')=='stock_or_other' and r.get('improving') and r.get('higher_low')]
  selected=set(SECTOR_ORDER)|{r.get('ticker') for r in alerts}|{r.get('ticker') for r in improving[:25]}|set(cross)
  hist,hist_errors=history_fetch(selected)
+ history_fetched_at=datetime.now(timezone.utc)
  bullish_alerts=[r for r in alerts if r.get('signal')=='BOTTOM'];bearish_alerts=[r for r in alerts if r.get('signal')=='TOP']
  failures=snap.get('failures') or []
  generated=audit.get('generated_at');scan=report.get('scan_time')
@@ -200,7 +247,7 @@ def build(docs_dir):
  weak=[t for t,r in sec_by.items() if r.get('strength')=='WEAK']
 
  out=MARKER+'<html><body style="margin:0;background:#F3F6F9;font-family:Segoe UI,Arial;color:'+C['dark']+'"><div style="max-width:1180px;margin:auto;background:white">'
- out+='<div style="background:linear-gradient(135deg,'+C['navy']+','+C['blue']+');background-color:'+C['navy']+';padding:22px;color:white"><div style="font-size:27px;font-weight:800">A1 PROFESSIONAL MARKET DASHBOARD</div><div style="font-size:12px;margin-top:6px">Assessed '+e(generated)+' | Scanner '+e(scan)+'</div></div><div style="padding:16px">'
+ out+='<div style="background:linear-gradient(135deg,'+C['navy']+','+C['blue']+');background-color:'+C['navy']+';padding:22px;color:white"><div style="font-size:27px;font-weight:800">A1 PROFESSIONAL MARKET DASHBOARD</div><div style="font-size:12px;margin-top:6px">Assessed '+e(et_time(generated))+' | Scanner '+e(scan)+' | Prices fetched '+e(et_time(history_fetched_at.isoformat()))+'</div><div style="font-size:11px;margin-top:4px;opacity:.85">Click any symbol to open its Finviz page (crypto, indices and FX open on Yahoo Finance). Each price shows the date/time it was observed.</div></div><div style="padding:16px">'
  out+=cards([('Regime',report.get('regime','N/A'),C['cyan'],'Scanner classification'),('SPY RSI','{:.1f}'.format(num(report.get('spy_rsi')) or 0),C['yellow'],'Indicator, not forecast'),('Top ranked',top_pick,C['green_strong'],'Highest opportunity rank'),('Bullish setups',len(bullish_alerts),C['green'],'BOTTOM scanner signals'),('Bearish setups',len(bearish_alerts),C['red'],'TOP scanner signals'),('Data failures',len(failures),C['gray'],'Listed in section 9')])
  legend=(badge('A - TOP PICK',C['green2'])+' '+badge('B - STRONG','#34A853')+' '+badge('C - WATCH',C['amber'])+' '+badge('D - WEAK','#80868B')+' '+badge('BEARISH',C['red2'])+
   ' &nbsp;<span style="font-size:11px;color:'+C['muted']+'">Cell colors: dark green = strong gain, light green = gain, light red = loss, dark red = strong loss, orange = RSI overbought, gray = not supplied. Daily research - not entry-ready means a daily-bar research candidate that still needs an intraday check.</span>')
@@ -213,8 +260,8 @@ def build(docs_dir):
   label,color=tier(pts);flags=flags_for(r,d)
   rowbg=C['green'] if pts>=75 else C['green_pale'] if pts>=65 else C['white']
   n=mtf_count(r)
-  rows.append([cell('#'+str(i),rowbg,True,'center'),raw_cell(badge(label,color),rowbg),cell(r.get('ticker'),rowbg,True),cell(r.get('sector') or 'Not supplied',rowbg),cell(r.get('setup_type') or 'Not supplied',rowbg),cell(money(r.get('alert_price')),rowbg),cell(pts,heat(pts,'score'),True,'center'),cell(score(r.get('rqg_score')),heat(r.get('rqg_score'),'score'),False,'center'),cell(score(r.get('confidence')),heat(r.get('confidence'),'score'),False,'center'),cell(str(n)+'/4' if n else 'Not supplied by scanner',C['green'] if n>=4 else C['yellow'] if n==3 else C['gray'],False,'center'),cell(fixed(r.get('rsi'),1),heat(r.get('rsi'),'rsi'),False,'center'),cell(pct(r.get('trend_5d')),heat(r.get('trend_5d'))),raw_cell(trend_strip(h)),cell(', '.join(flags) if flags else 'No flags',C['orange'] if flags else C['green'])])
- if rows:out+=table(['Rank','Tier','Ticker','Sector','Setup','Alert price','Opp. rank','RQG','Conf.','MTF','RSI','5D','7-session strip','Checks'],rows)
+  rows.append([cell('#'+str(i),rowbg,True,'center'),raw_cell(badge(label,color),rowbg),raw_cell(link(r.get('ticker')),rowbg),raw_cell(link(r.get('sector')) if r.get('sector') else e('Not supplied'),rowbg),cell(r.get('setup_type') or 'Not supplied',rowbg),cell(money(r.get('alert_price')),rowbg),cell(et_time(alert_time(r)),rowbg),cell(pts,heat(pts,'score'),True,'center'),cell(score(r.get('rqg_score')),heat(r.get('rqg_score'),'score'),False,'center'),cell(score(r.get('confidence')),heat(r.get('confidence'),'score'),False,'center'),cell(str(n)+'/4' if n else 'Not supplied by scanner',C['green'] if n>=4 else C['yellow'] if n==3 else C['gray'],False,'center'),cell(fixed(r.get('rsi'),1),heat(r.get('rsi'),'rsi'),False,'center'),cell(pct(r.get('trend_5d')),heat(r.get('trend_5d'))),raw_cell(trend_strip(h)),cell(', '.join(flags) if flags else 'No flags',C['orange'] if flags else C['green'])])
+ if rows:out+=table(['Rank','Tier','Ticker','Sector','Setup','Alert price','Price as of','Opp. rank','RQG','Conf.','MTF','RSI','5D','7-session strip','Checks'],rows)
  else:out+=note('No confirmed BOTTOM scanner setups in this scan.')
  out+=note('All signals come from the latest completed session; reconfirm price and volume after the open. Checks list reasons for caution; they do not remove a setup.',C['cyan'])
 
@@ -225,7 +272,7 @@ def build(docs_dir):
  for i,t in enumerate(sector_sorted,1):
   r=sec_by.get(t,{});st=str(r.get('strength') or '')
   stbg=C['green_strong'] if st=='STRONG' else C['red'] if st=='WEAK' else C['yellow']
-  rows.append([cell('#'+str(i),stbg,True,'center'),cell(t,stbg,True),cell(SECTOR_NAMES[t],stbg),cell(st or 'Not supplied',stbg,True),raw_cell(bar(r.get('diff'),max_abs)+e(pp(r.get('diff'))),heat(r.get('diff'),'pp')),cell(pp(r.get('change_pp')),heat(r.get('change_pp'),'pp')),cell(r.get('stage') if r.get('stage') is not None else 'No calculated stage'),cell(r.get('latest') or 'Bar time not supplied'),raw_cell(trend_strip(hist.get(t)))])
+  rows.append([cell('#'+str(i),stbg,True,'center'),raw_cell(link(t),stbg),cell(SECTOR_NAMES[t],stbg),cell(st or 'Not supplied',stbg,True),raw_cell(bar(r.get('diff'),max_abs)+e(pp(r.get('diff'))),heat(r.get('diff'),'pp')),cell(pp(r.get('change_pp')),heat(r.get('change_pp'),'pp')),cell(r.get('stage') if r.get('stage') is not None else 'No calculated stage'),cell(r.get('latest') or 'Bar time not supplied'),raw_cell(trend_strip(hist.get(t)))])
  out+=table(['Rank','ETF','Sector','Strength','RS vs SPY','Change vs prior scan','Stage','Bar time','7-session strip'],rows)
  out+='<div style="font-size:11px;color:'+C['muted']+'"><b>Leaders:</b> '+e(', '.join(strong) or 'none classified')+' &nbsp; <b>Laggards:</b> '+e(', '.join(weak) or 'none classified')+'. A change of +0.00 pp means the sector reading did not change since the prior scan (expected on weekends and holidays).</div>'
 
@@ -234,7 +281,7 @@ def build(docs_dir):
  change_rows=[]
  for r in (changes.get('events') or [])[:20]:
   tone=r.get('tone');bg=C['green'] if tone=='up' else C['red'] if tone=='down' else C['cyan'] if tone=='new' else C['yellow']
-  change_rows.append([cell(r.get('ticker'),bg,True),cell(r.get('event'),bg),cell(r.get('field'),bg),cell(r.get('previous'),bg),cell(r.get('current'),bg),cell(r.get('change'),bg),cell(r.get('note'),bg)])
+  change_rows.append([raw_cell(link(r.get('ticker')),bg),cell(r.get('event'),bg),cell(r.get('field'),bg),cell(r.get('previous'),bg),cell(r.get('current'),bg),cell(r.get('change'),bg),cell(r.get('note'),bg)])
  if change_rows:out+=table(['Ticker','Event','Field','Previous','Current','Change','Meaning'],change_rows)
  else:out+=note(changes.get('message','No comparison events supplied.'))
 
@@ -256,18 +303,18 @@ def build(docs_dir):
   elif ts>=80:label,color='B - IMPROVING','#34A853'
   else:label,color='C - WATCH',C['amber']
   rowbg=C['orange'] if extended else C['white']
-  rows.append([cell('#'+str(i),rowbg,True,'center'),raw_cell(badge(label,color),rowbg),cell(r.get('ticker'),C['cyan'],True),cell(money(r.get('price'))),cell(score(r.get('technical_score')),heat(r.get('technical_score'),'score'),True,'center'),cell(pct(r.get('return_3d')),heat(r.get('return_3d'))),cell(pct(r.get('return_5d')),heat(r.get('return_5d'))),cell(pct(r.get('return_20d')),heat(r.get('return_20d'))),cell(pp(r.get('relative_20d_vs_spy_pp')),heat(r.get('relative_20d_vs_spy_pp'))),cell(fixed(vol),C['green'] if vol and vol>=1.2 else C['white']),cell(fixed(ext),C['orange'] if extended else C['white']),cell(r.get('status') or 'Not supplied',C['yellow']),cell(', '.join(checks) if checks else 'No flags',C['orange'] if checks else C['green']),raw_cell(trend_strip(hist.get(r.get('ticker'))))])
- out+=table(['Rank','Tier','Ticker','Price','Score','3D','5D','20D','RS vs SPY','Daily vol','ATR ext.','Research status','Checks','7-session strip'],rows)
+  rows.append([cell('#'+str(i),rowbg,True,'center'),raw_cell(badge(label,color),rowbg),raw_cell(link(r.get('ticker')),C['cyan']),cell(money(r.get('price'))),cell(et_time(r.get('bar_timestamp'))),cell(score(r.get('technical_score')),heat(r.get('technical_score'),'score'),True,'center'),cell(pct(r.get('return_3d')),heat(r.get('return_3d'))),cell(pct(r.get('return_5d')),heat(r.get('return_5d'))),cell(pct(r.get('return_20d')),heat(r.get('return_20d'))),cell(pp(r.get('relative_20d_vs_spy_pp')),heat(r.get('relative_20d_vs_spy_pp'))),cell(fixed(vol),C['green'] if vol and vol>=1.2 else C['white']),cell(fixed(ext),C['orange'] if extended else C['white']),cell(r.get('status') or 'Not supplied',C['yellow']),cell(', '.join(checks) if checks else 'No flags',C['orange'] if checks else C['green']),raw_cell(trend_strip(hist.get(r.get('ticker'))))])
+ out+=table(['Rank','Tier','Ticker','Price','Price as of','Score','3D','5D','20D','RS vs SPY','Daily vol','ATR ext.','Research status','Checks','7-session strip'],rows)
  if len(research_sorted)>15:out+=note(str(len(research_sorted)-15)+' more screen matches are in the evidence appendix and archive.')
 
  out+=section_bar('5. Bearish Setups and Caution List','TOP scanner setups and rejected setups, worst first. Shown for risk awareness, not as instructions.')
  bear_sorted=sorted(bearish_alerts,key=lambda r:(num(r.get('confidence')) or 0,num(r.get('rqg_score')) or 0),reverse=True)
  rows=[]
  for r in bear_sorted:
-  rows.append([raw_cell(badge('BEARISH',C['red2']),C['red']),cell(r.get('ticker'),C['red'],True),cell(r.get('setup_type') or 'Not supplied',C['red']),cell(money(r.get('alert_price')),C['red']),cell(score(r.get('rqg_score')),C['red'],False,'center'),cell(score(r.get('confidence')),C['red'],False,'center'),cell(fixed(r.get('rsi'),1),heat(r.get('rsi'),'rsi')),cell(pct(r.get('trend_5d')),heat(r.get('trend_5d'))),raw_cell(trend_strip(hist.get(r.get('ticker'))))])
+  rows.append([raw_cell(badge('BEARISH',C['red2']),C['red']),raw_cell(link(r.get('ticker')),C['red']),cell(r.get('setup_type') or 'Not supplied',C['red']),cell(money(r.get('alert_price')),C['red']),cell(et_time(alert_time(r)),C['red']),cell(score(r.get('rqg_score')),C['red'],False,'center'),cell(score(r.get('confidence')),C['red'],False,'center'),cell(fixed(r.get('rsi'),1),heat(r.get('rsi'),'rsi')),cell(pct(r.get('trend_5d')),heat(r.get('trend_5d'))),raw_cell(trend_strip(hist.get(r.get('ticker'))))])
  for r in blocked:
-  rows.append([raw_cell(badge('REJECTED','#80868B'),C['gray']),cell(r.get('ticker'),C['gray'],True),cell(r.get('signal') or 'Not supplied',C['gray']),cell(money(r.get('price')),C['gray']),cell(score(r.get('rqg_score')),C['gray'],False,'center'),cell(score(r.get('confidence')),C['gray'],False,'center'),cell(r.get('rqg_label') or 'Not supplied',C['gray']),cell(', '.join((r.get('rqg_reasons') or [])[:3]) or 'Not supplied',C['gray']),raw_cell(trend_strip(hist.get(r.get('ticker'))),C['gray'])])
- if rows:out+=table(['Type','Ticker','Setup / signal','Price','RQG','Conf.','RSI / gate','5D / reasons','7-session strip'],rows)
+  rows.append([raw_cell(badge('REJECTED','#80868B'),C['gray']),raw_cell(link(r.get('ticker')),C['gray']),cell(r.get('signal') or 'Not supplied',C['gray']),cell(money(r.get('price')),C['gray']),cell(et_time(alert_time(r)),C['gray']),cell(score(r.get('rqg_score')),C['gray'],False,'center'),cell(score(r.get('confidence')),C['gray'],False,'center'),cell(r.get('rqg_label') or 'Not supplied',C['gray']),cell(', '.join((r.get('rqg_reasons') or [])[:3]) or 'Not supplied',C['gray']),raw_cell(trend_strip(hist.get(r.get('ticker'))),C['gray'])])
+ if rows:out+=table(['Type','Ticker','Setup / signal','Price','Price as of','RQG','Conf.','RSI / gate','5D / reasons','7-session strip'],rows)
  else:out+=note('No bearish or rejected setups in this scan.')
 
  out+=section_bar('6. Cross-Asset Confirmation','Each group sorted by 20-day return, strongest first. Status is the instrument-specific freshness label.')
@@ -283,7 +330,7 @@ def build(docs_dir):
    if a.get('freshness'):status_joined+=1
    basis=a.get('basis') or q.get('price_basis') or d.get('price_basis') or q.get('instrument_type') or 'Price basis not supplied'
    shown='{:,.2f}'.format(price) if t in INDEX_SYMBOLS and num(price) is not None else money(price)
-   rows.append([cell(group,C['gray']),cell(t,C['cyan'],True),cell(shown),cell(pct(d.get('return_3d')),heat(d.get('return_3d'))),cell(pct(d.get('return_20d')),heat(d.get('return_20d'))),cell(stamp),cell(status,freshness_color(status)),cell(basis)])
+   rows.append([cell(group,C['gray']),raw_cell(link(t),C['cyan']),cell(shown),cell(pct(d.get('return_3d')),heat(d.get('return_3d'))),cell(pct(d.get('return_20d')),heat(d.get('return_20d'))),cell(et_time(stamp)),cell(status,freshness_color(status)),cell(basis)])
  out+=table(['Group','Instrument','Price / index','3D','20D','Time/date','Status','Basis'],rows)
 
  out+=section_bar('7. Options Coverage','Selected-expiration put/call volume skew. Shown only for tickers the scanner fetched options for. Volume skew does not establish buyer intent.')
@@ -292,7 +339,7 @@ def build(docs_dir):
   p=num(v.get('pcr'))
   skew='Call-heavy volume' if p is not None and p<0.7 else 'Put-heavy volume' if p is not None and p>1.3 else 'Balanced' if p is not None else 'Not supplied'
   pbg=C['green'] if p is not None and p<0.7 else C['red'] if p is not None and p>1.3 else C['yellow'] if p is not None else C['gray']
-  opt.append([cell(t,C['purple'],True),cell(v.get('expiration')),cell(v.get('dte')),cell(fixed(p),pbg,True,'center'),cell(skew,pbg),cell(fixed(v.get('avg_iv'),1)),cell(v.get('pcr_status')),cell(v.get('quote_timestamp_status') or 'Option quote timestamp not supplied by source')])
+  opt.append([raw_cell(link(t),C['purple']),cell(v.get('expiration')),cell(v.get('dte')),cell(fixed(p),pbg,True,'center'),cell(skew,pbg),cell(fixed(v.get('avg_iv'),1)),cell(v.get('pcr_status')),cell(v.get('quote_timestamp_status') or 'Option quote timestamp not supplied by source')])
  if opt:out+=table(['Ticker','Expiration','DTE','PCR','Volume skew','Avg IV','Calculation status','Quote-time status'],opt)
  else:out+=note('No options data was fetched in this scan.')
 
@@ -302,13 +349,13 @@ def build(docs_dir):
  tactical=sorted([r for r in features if r.get('panel')=='tactical'],key=etf_key,reverse=True)[:16]
  combo=[]
  for kind,items,bg in [('Country ETF',country,C['cyan']),('Leveraged/inverse',tactical,C['purple'])]:
-  for i,r in enumerate(items,1):combo.append([cell('#'+str(i),bg,True,'center'),cell(kind,bg),cell(r.get('ticker'),bg,True),cell(money(r.get('price'))),cell(score(r.get('technical_score')),heat(r.get('technical_score'),'score'),True,'center'),cell(pct(r.get('return_5d')),heat(r.get('return_5d'))),cell(pct(r.get('return_20d')),heat(r.get('return_20d'))),cell(pp(r.get('relative_20d_vs_spy_pp')),heat(r.get('relative_20d_vs_spy_pp'))),cell('Daily bar '+day(r.get('bar_timestamp')))])
+  for i,r in enumerate(items,1):combo.append([cell('#'+str(i),bg,True,'center'),cell(kind,bg),raw_cell(link(r.get('ticker')),bg),cell(money(r.get('price'))),cell(score(r.get('technical_score')),heat(r.get('technical_score'),'score'),True,'center'),cell(pct(r.get('return_5d')),heat(r.get('return_5d'))),cell(pct(r.get('return_20d')),heat(r.get('return_20d'))),cell(pp(r.get('relative_20d_vs_spy_pp')),heat(r.get('relative_20d_vs_spy_pp'))),cell('Daily bar '+day(r.get('bar_timestamp')))])
  out+=table(['Rank','Type','Ticker','Price','Score','5D','20D','RS vs SPY','Data date'],combo)
 
  out+=section_bar('9. Data Quality and Coverage','Nothing is silently converted from stale to current. Failed symbols are listed below with the provider reason.')
  out+=cards([('11 sectors',str(len({r.get('sector') for r in sectors})),C['green'],'Expected 11'),('Scanner alerts',str(len(alerts)),C['cyan'],'Complete source list'),('Blocked/watch',str(len(blocked)),C['yellow'],'Not outflows'),('Cross assets priced',str(sum(1 for q in cross.values() if q.get('price') is not None)),C['cyan'],'Provider observations'),('History strips',str(len(hist)),C['green'],'Seven-session daily history'),('Download failures',str(len(failures)),C['gray'],'Listed below')])
- frows=[[cell(f.get('ticker') or 'Not supplied',C['gray'],True),cell(f.get('error') or 'Reason not supplied',C['gray'])] for f in failures if isinstance(f,dict)]
- for t,msg in hist_errors.items():frows.append([cell(t,C['gray'],True),cell('7-session history: '+str(msg),C['gray'])])
+ frows=[[raw_cell(link(f.get('ticker')) if f.get('ticker') else e('Not supplied'),C['gray']),cell(f.get('error') or 'Reason not supplied',C['gray'])] for f in failures if isinstance(f,dict)]
+ for t,msg in hist_errors.items():frows.append([raw_cell(link(t),C['gray']),cell('7-session history: '+str(msg),C['gray'])])
  if frows:out+=table(['Symbol','Reason'],frows)
  out+='<div style="font-size:11px;color:'+C['muted']+';margin-top:8px">Seven-session strips use up to seven adjusted daily closes fetched at dashboard-build time. A history failure does not replace or relabel validated A1 observations. Seven-session strip percentage is first-to-last close, not a forecast.</div>'
 
@@ -320,7 +367,7 @@ def build(docs_dir):
   erows=[]
   for r in alerts:
    d=r.get('rqg_details') or {}
-   erows.append([cell(r.get('ticker'),None,True),cell(r.get('signal')),cell(score(r.get('confidence'))),cell(r.get('rsi')),cell(r.get('mfi')),cell(r.get('cmf')),cell(r.get('mtf_status') or 'Not supplied by scanner'),cell(r.get('trend_3d')),cell(r.get('trend_5d')),cell(r.get('volume_expansion')),cell(d.get('vol_ratio')),cell(', '.join(map(str,r.get('rqg_reasons') or [])) or 'Not supplied')])
+   erows.append([raw_cell(link(r.get('ticker'))),cell(r.get('signal')),cell(score(r.get('confidence'))),cell(r.get('rsi')),cell(r.get('mfi')),cell(r.get('cmf')),cell(r.get('mtf_status') or 'Not supplied by scanner'),cell(r.get('trend_3d')),cell(r.get('trend_5d')),cell(r.get('volume_expansion')),cell(d.get('vol_ratio')),cell(', '.join(map(str,r.get('rqg_reasons') or [])) or 'Not supplied')])
   new_table=table(['Ticker','Signal','Scanner confidence score (not probability)','RSI','MFI','CMF','MTF','3D trend','5D trend','volume_expansion','rqg_details.vol_ratio','Reasons'],erows)
   appendix=appendix[:ev.start(2)]+new_table+appendix[ev.end(2):];mtf_fixed=True
  cx=re.search(r'Cross-asset dashboard.*?</table>',appendix,re.S|re.I)
@@ -328,6 +375,8 @@ def build(docs_dir):
   segment=cx.group(0).replace('Not supplied</td></tr>','No issue reported</td></tr>')
   appendix=appendix[:cx.start()]+segment+appendix[cx.end():]
  appendix=appendix.replace(' 00:00:00</td>','</td>')
+ known_syms={str(x).strip().upper() for x in (list(SECTOR_ORDER)+[r.get('ticker') for r in alerts]+[r.get('ticker') for r in blocked]+[r.get('ticker') for r in features]+list(cross)+list(options)) if x}
+ appendix=link_known_cells(appendix,known_syms)
  out+=appendix
  out+='<div style="background:'+C['navy']+';color:white;padding:12px;margin-top:20px;font-size:11px">Research only. No automatic trade execution. Colors and ranks communicate category and relative ordering, not certainty. Verify current market conditions before acting.</div></div></div></body></html>'
  label_map={
@@ -353,7 +402,7 @@ def build(docs_dir):
  script='''<script>(function(){var q=document.getElementById('a1-search'),c=document.getElementById('a1-clear'),o=document.getElementById('a1-count');function f(){var x=(q.value||'').toLowerCase(),n=0;document.querySelectorAll('table tr').forEach(function(r,i){if(r.querySelector('th'))return;var show=!x||r.textContent.toLowerCase().indexOf(x)>=0;r.style.display=show?'':'none';if(show)n++;});o.textContent=n+' visible data rows';}q.addEventListener('input',f);c.addEventListener('click',function(){q.value='';f();q.focus();});f();})();</script>'''
  browser=out.replace('<div style="max-width:1180px',controls+'<div style="max-width:1180px',1).replace('</body></html>',script+'</body></html>')
  atomic(docs/'a1_dashboard.html',browser)
- details={'version':'ultimate-v1.1-final','release':'1.2-ranked','generated_at':datetime.now(timezone.utc).isoformat(),'prior_html_bytes':len(original.encode()),'ultimate_html_bytes':len(out.encode()),'sector_calculated_fields_complete':all(sec_by[t].get('stage') is not None and 'change_pp' in sec_by[t] for t in SECTOR_ORDER),'trend_strips_rendered_as_html':('&lt;span title=' not in out),'alert_rows_with_explicit_freshness':sum(1 for r in alerts if r.get('freshness') or (r.get('rqg_details') or {}).get('latest')),'opportunities_ranked':len(ranked),'top_ranked':top_pick,'alerts_with_mtf':sum(1 for r in alerts if r.get('mtf_status')),'appendix_mtf_fixed':mtf_fixed,'cross_asset_status_joined':status_joined,'history_symbols':len(hist),'history_failures':hist_errors,'download_failures':len(failures),'all_prior_html_retained':appendix in out,'browser_dashboard_bytes':len(browser.encode()),'sections':['ranked opportunities','sector heatmap','changes','bottom-up research','bearish and caution','cross-assets','options','country/tactical','quality','complete appendix']}
+ details={'version':'ultimate-v1.1-final','release':'1.2-ranked','generated_at':datetime.now(timezone.utc).isoformat(),'prior_html_bytes':len(original.encode()),'ultimate_html_bytes':len(out.encode()),'sector_calculated_fields_complete':all(sec_by[t].get('stage') is not None and 'change_pp' in sec_by[t] for t in SECTOR_ORDER),'trend_strips_rendered_as_html':('&lt;span title=' not in out),'alert_rows_with_explicit_freshness':sum(1 for r in alerts if r.get('freshness') or (r.get('rqg_details') or {}).get('latest')),'opportunities_ranked':len(ranked),'top_ranked':top_pick,'alerts_with_mtf':sum(1 for r in alerts if r.get('mtf_status')),'appendix_mtf_fixed':mtf_fixed,'cross_asset_status_joined':status_joined,'history_symbols':len(hist),'history_failures':hist_errors,'download_failures':len(failures),'all_prior_html_retained':appendix in out,'browser_dashboard_bytes':len(browser.encode()),'ticker_links':'finviz/yahoo','prices_fetched_at':history_fetched_at.isoformat(),'sections':['ranked opportunities','sector heatmap','changes','bottom-up research','bearish and caution','cross-assets','options','country/tactical','quality','complete appendix']}
  atomic_json(docs/'a1_ultimate_audit.json',details)
  audit['ultimate_dashboard']=details;audit['html_bytes']=len(out.encode());atomic_json(docs/'a1_audit.json',audit)
  return details
