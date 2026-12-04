@@ -5,14 +5,13 @@ run-name: >-
 
 on:
   schedule:
-    # Eastern Time, weekdays only (DST handled automatically)
-    - cron: '30 10 * * 1-5'   # 10:30 AM ET
+    - cron: '30 10 * * 1-5'
       timezone: 'America/New_York'
-    - cron: '30 12 * * 1-5'   # 12:30 PM ET
+    - cron: '30 12 * * 1-5'
       timezone: 'America/New_York'
-    - cron: '30 14 * * 1-5'   # 2:30 PM ET
+    - cron: '30 14 * * 1-5'
       timezone: 'America/New_York'
-    - cron: '5 16 * * 1-5'    # 4:05 PM ET (after market close)
+    - cron: '5 16 * * 1-5'
       timezone: 'America/New_York'
   workflow_dispatch:
     inputs:
@@ -39,9 +38,36 @@ jobs:
     defaults:
       run:
         shell: bash
-
     steps:
+      - name: Check A1 schedule before starting the scan
+        id: market_check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          printf 'Event: %s\nCron: %s\n' "$EVENT_NAME" "$SCHEDULE_CRON"
+          read -r DOW HOUR MINUTE NOW_ET <<< "$(TZ=America/New_York date '+%u %H %M %Y-%m-%d %H:%M %Z')"
+          echo "Current Eastern time: $NOW_ET"
+          if [ "$EVENT_NAME" = 'schedule' ]; then
+            case "$SCHEDULE_CRON" in
+              '30 10 * * 1-5') SLOT=630 ;;
+              '30 12 * * 1-5') SLOT=750 ;;
+              '30 14 * * 1-5') SLOT=870 ;;
+              '5 16 * * 1-5') SLOT=965 ;;
+              *) SLOT=-1 ;;
+            esac
+            NOW=$((10#$HOUR * 60 + 10#$MINUTE))
+            if (( DOW > 5 || SLOT < 0 || NOW < SLOT || NOW > SLOT + 60 )); then
+              echo 'Skipped: scheduled run is outside its Eastern Time start window (target through target + 60 minutes).'
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
+        if: steps.market_check.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           token: ${{ github.token }}
@@ -49,40 +75,23 @@ jobs:
           ref: main
 
       - name: Set up Python
+        if: steps.market_check.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Set up Node for dashboard validation
+        if: steps.market_check.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Install dependencies
+        if: steps.market_check.outputs.run == 'true'
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install yfinance pandas numpy pytz python-dotenv peewee pandas_market_calendars==5.6.0
-
-      - name: Enable daily report execution (time-window guard)
-        id: market_check
-        run: |
-          echo "GitHub event: ${{ github.event_name }}"
-          echo "Schedule fired: ${{ github.event.schedule }}"
-          NOW_ET=$(TZ=America/New_York date +"%a %Y-%m-%d %H:%M ET")
-          DOW=$(TZ=America/New_York date +%u)
-          HHMM=$(TZ=America/New_York date +%H%M)
-          HHMM=$((10#$HHMM))
-          echo "Current time: $NOW_ET"
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$DOW" -gt 5 ] || [ "$HHMM" -lt 1000 ] || [ "$HHMM" -gt 1730 ]; then
-              echo "Outside allowed window (Mon-Fri 10:00 AM - 5:30 PM ET). Skipping scan and email."
-              echo "run=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
-          echo "Daily scanner execution enabled."
-          echo "run=true" >> "$GITHUB_OUTPUT"
 
       - name: Verify uploaded A1 files and Python syntax
         if: steps.market_check.outputs.run == 'true'
@@ -93,39 +102,26 @@ jobs:
           from pathlib import Path
 
           files = [
-              "run_github.py",
-              "market_scanner_v5.py",
-              "snapshot_upgrade.py",
-              "run_a1.py",
-              "a1_market_intelligence.py",
-              "a1_quality.py",
-              "a1_changes.py",
-              "test_a1_quality.py",
-              "test_section11.py",
-              "a1_restore_layout.py",
-              "install_a1_layout.py",
-              "a1_ultimate_dashboard.py",
-              "install_ultimate_dashboard.py",
-              "test_ultimate_dashboard.py",
-              "a1_email_sender.py",
-              "test_a1_email_sender.py",
+              "run_github.py", "market_scanner_v5.py", "snapshot_upgrade.py",
+              "run_a1.py", "a1_market_intelligence.py", "a1_quality.py",
+              "a1_changes.py", "test_a1_quality.py", "test_section11.py",
+              "a1_restore_layout.py", "install_a1_layout.py",
+              "a1_ultimate_dashboard.py", "install_ultimate_dashboard.py",
+              "test_ultimate_dashboard.py", "a1_email_sender.py", "test_a1_email_sender.py",
           ]
           for name in files:
               path = Path(name)
               if not path.is_file():
                   raise SystemExit("Required file missing: " + name)
               ast.parse(path.read_text(encoding="utf-8-sig"), filename=name)
-
           for name in ["a1_reference_universes.json", "a1_universes.json"]:
               path = Path(name)
               if not path.is_file():
                   raise SystemExit("Required configuration missing: " + name)
               json.loads(path.read_text(encoding="utf-8-sig"))
-
           dashboard = Path("a1_ultimate_dashboard.py").read_text(encoding="utf-8-sig")
           if "A1_ULTIMATE_DASHBOARD_V1_1" not in dashboard:
               raise SystemExit("Final dashboard v1.1 file is not installed")
-
           print("Required A1 files, Python syntax, JSON and dashboard version passed")
           PY
 
@@ -134,7 +130,6 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-
           path = Path("run_github.py")
           source = path.read_text(encoding="utf-8")
           old = ".page{display:none;padding:20px 22px}.page.activetable"
@@ -196,7 +191,6 @@ jobs:
           audit = data["a1_audit.json"]
           if audit.get("publish_ok") is not True:
               raise SystemExit("A1 audit rejected publication")
-
           started = datetime.fromisoformat(
               (Path(os.environ["RUNNER_TEMP"]) / "a1_started_at")
               .read_text().strip().replace("Z", "+00:00")
@@ -212,7 +206,6 @@ jobs:
               raise SystemExit("Section 11 comparison requires attention: " + str(changes.get("status")))
           if changes.get("current_generated_at") != audit["generated_at"]:
               raise SystemExit("Section 11 is not from this A1 report")
-
           baseline = data["a1_comparison_baseline.json"]
           if baseline.get("generated_at") != audit["generated_at"]:
               raise SystemExit("Section 11 baseline did not advance")
@@ -244,7 +237,6 @@ jobs:
           ]:
               if marker not in a1_html:
                   raise SystemExit("Final dashboard marker missing: " + marker)
-
           escaped_span = chr(38) + "lt;span title="
           backslash_span = chr(92) + "<span title="
           if escaped_span in a1_html or backslash_span in a1_html:
@@ -256,7 +248,6 @@ jobs:
           for marker in ["renderSummary", "renderAlerts", "renderSectors", "renderBlocked", "renderHistory", "function show"]:
               if marker not in original_html:
                   raise SystemExit("Original dashboard marker missing: " + marker)
-
           scripts = [s.strip() for s in re.findall(r"<script\b[^>]*>(.*?)</script\s*>", original_html, re.S | re.I) if s.strip()]
           if not scripts:
               raise SystemExit("No inline dashboard JavaScript found")
@@ -274,6 +265,7 @@ jobs:
           PY
 
       - name: Commit and push validated docs only
+        id: publish
         if: steps.scanner.outputs.did_run == 'true'
         run: |
           set -euo pipefail
@@ -308,44 +300,39 @@ jobs:
 
       - name: Send dashboard email
         id: email
-        if: steps.scanner.outputs.did_run == 'true'
+        if: steps.publish.outcome == 'success' && (github.event_name == 'schedule' || inputs.send_email)
         env:
           EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           RECIPIENT_EMAILS: ${{ secrets.RECIPIENT_EMAILS }}
           SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
-          EVENT_NAME: ${{ github.event_name }}
-          A1_FORCE_EMAIL: ${{ inputs.send_email }}
+          A1_FORCE_EMAIL: 'true'
         run: |
           python - <<'PY'
-          import os
-
-          event = os.environ.get("EVENT_NAME", "")
-          force = os.environ.get("A1_FORCE_EMAIL", "").lower() == "true"
-          print("GitHub event:", event)
-          if event == "schedule":
-              os.environ["A1_FORCE_EMAIL"] = "true"
-              print("Email decision: SEND - scheduled report")
-          elif force:
-              print("Email decision: SEND - manual report")
-          else:
-              print("Email decision: SKIP - test run")
-              raise SystemExit(0)
-
           import a1_email_sender
           result = a1_email_sender.main()
           raise SystemExit(result if result is not None else 0)
           PY
 
       - name: Final verification summary
-        if: always() && steps.scanner.outputs.did_run == 'true'
+        if: always()
         env:
+          GUARD_RESULT: ${{ steps.market_check.outputs.run }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
           EMAIL_OUTCOME: ${{ steps.email.outcome }}
         run: |
-          echo "Validated dashboard published."
-          echo "Schedule: 10:30 AM, 12:30 PM, 2:30 PM, 4:05 PM ET, Mon-Fri."
-          echo "Email step outcome: $EMAIL_OUTCOME"
-          if [ "$EMAIL_OUTCOME" = "failure" ]; then
-            echo "::error::Dashboard published, but email step failed. Open Send dashboard email."
-            exit 1
+          echo 'Schedule: 10:30 AM, 12:30 PM, 2:30 PM, 4:05 PM ET, Mon-Fri.'
+          if [ "$GUARD_RESULT" = 'false' ]; then
+            echo 'Scheduled run skipped by the time guard. No scan or email.'
+            exit 0
           fi
+          if [ "$PUBLISH_OUTCOME" != 'success' ]; then
+            echo "Publish step outcome: $PUBLISH_OUTCOME. No email was attempted."
+            exit 0
+          fi
+          echo 'Publish step completed (pushed changes or found no changes).'
+          case "$EMAIL_OUTCOME" in
+            success) echo 'Email sender completed; inbox delivery is not verified by this workflow.' ;;
+            failure) echo '::error::Email sender failed. Open Send dashboard email.'; exit 1 ;;
+            *) echo "Email step outcome: $EMAIL_OUTCOME." ;;
+          esac
