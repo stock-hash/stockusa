@@ -5,14 +5,13 @@ run-name: >-
 
 on:
   schedule:
-    - cron: '30 10 * * 1-5'
-      timezone: 'America/New_York'
-    - cron: '30 12 * * 1-5'
-      timezone: 'America/New_York'
-    - cron: '30 14 * * 1-5'
-      timezone: 'America/New_York'
-    - cron: '5 16 * * 1-5'
-      timezone: 'America/New_York'
+    # Plain UTC cron (same format as the original working file).
+    # Winter (EST, Nov-Mar): 10:30 AM, 12:30 PM, 2:30 PM, 4:05 PM ET
+    # Summer (EDT, Mar-Nov): each runs 1 hour later in ET
+    - cron: '30 15 * * 1-5'
+    - cron: '30 17 * * 1-5'
+    - cron: '30 19 * * 1-5'
+    - cron: '5 21 * * 1-5'
   workflow_dispatch:
     inputs:
       send_email:
@@ -46,20 +45,21 @@ jobs:
           SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
-          printf 'Event: %s\nCron: %s\n' "$EVENT_NAME" "$SCHEDULE_CRON"
-          read -r DOW HOUR MINUTE NOW_ET <<< "$(TZ=America/New_York date '+%u %H %M %Y-%m-%d %H:%M %Z')"
-          echo "Current Eastern time: $NOW_ET"
+          printf 'Event: %s\nCron (UTC): %s\n' "$EVENT_NAME" "$SCHEDULE_CRON"
+          echo "Current Eastern time: $(TZ=America/New_York date '+%a %Y-%m-%d %H:%M %Z')"
+          read -r DOW_ET <<< "$(TZ=America/New_York date '+%u')"
+          read -r HOUR_UTC MIN_UTC <<< "$(date -u '+%H %M')"
           if [ "$EVENT_NAME" = 'schedule' ]; then
             case "$SCHEDULE_CRON" in
-              '30 10 * * 1-5') SLOT=630 ;;
-              '30 12 * * 1-5') SLOT=750 ;;
-              '30 14 * * 1-5') SLOT=870 ;;
-              '5 16 * * 1-5') SLOT=965 ;;
+              '30 15 * * 1-5') SLOT=930 ;;
+              '30 17 * * 1-5') SLOT=1050 ;;
+              '30 19 * * 1-5') SLOT=1170 ;;
+              '5 21 * * 1-5') SLOT=1265 ;;
               *) SLOT=-1 ;;
             esac
-            NOW=$((10#$HOUR * 60 + 10#$MINUTE))
-            if (( DOW > 5 || SLOT < 0 || NOW < SLOT || NOW > SLOT + 60 )); then
-              echo 'Skipped: scheduled run is outside its Eastern Time start window (target through target + 60 minutes).'
+            NOW=$((10#$HOUR_UTC * 60 + 10#$MIN_UTC))
+            if (( DOW_ET > 5 || SLOT < 0 || NOW < SLOT || NOW > SLOT + 90 )); then
+              echo 'Skipped: scheduled run started more than 90 minutes late (or outside Mon-Fri). No scan, no email.'
               echo 'run=false' >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -321,7 +321,7 @@ jobs:
           PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
           EMAIL_OUTCOME: ${{ steps.email.outcome }}
         run: |
-          echo 'Schedule: 10:30 AM, 12:30 PM, 2:30 PM, 4:05 PM ET, Mon-Fri.'
+          echo 'Schedule (UTC): 15:30, 17:30, 19:30, 21:05 Mon-Fri = 10:30 AM, 12:30, 2:30, 4:05 PM EST.'
           if [ "$GUARD_RESULT" = 'false' ]; then
             echo 'Scheduled run skipped by the time guard. No scan or email.'
             exit 0
@@ -330,7 +330,7 @@ jobs:
             echo "Publish step outcome: $PUBLISH_OUTCOME. No email was attempted."
             exit 0
           fi
-          echo 'Publish step completed (pushed changes or found no changes).'
+          echo 'Publish step completed.'
           case "$EMAIL_OUTCOME" in
             success) echo 'Email sender completed; inbox delivery is not verified by this workflow.' ;;
             failure) echo '::error::Email sender failed. Open Send dashboard email.'; exit 1 ;;
