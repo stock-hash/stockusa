@@ -5,9 +5,6 @@ run-name: >-
 
 on:
   schedule:
-    # Plain UTC cron (same format as the original working file).
-    # Winter (EST, Nov-Mar): 10:30 AM, 12:30 PM, 2:30 PM, 4:05 PM ET
-    # Summer (EDT, Mar-Nov): each runs 1 hour later in ET
     - cron: '30 15 * * 1-5'
     - cron: '30 17 * * 1-5'
     - cron: '30 19 * * 1-5'
@@ -335,4 +332,4 @@ jobs:
             success) echo 'Email sender completed; inbox delivery is not verified by this workflow.' ;;
             failure) echo '::error::Email sender failed. Open Send dashboard email.'; exit 1 ;;
             *) echo "Email step outcome: $EMAIL_OUTCOME." ;;
-          esac
+          es:
