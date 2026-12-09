@@ -5,6 +5,14 @@ run-name: >-
 
 on:
   schedule:
+   # 11:00 AM EDT (15:00 UTC) — fires 11AM Institutional Research report
+    - cron: "0 15 * * 1-5"
+    # 2:00 PM EDT (18:00 UTC) — fires 2PM Mid-Day Intelligence report
+    - cron: "0 18 * * 1-5"
+    # 3:00 PM EDT (19:00 UTC) — fires 3PM Pre-Close Institutional report
+    - cron: "0 19 * * 1-5"
+    # 4:00 PM EDT (20:00 UTC) — fires 4PM EOD Summary report
+    - cron: "0 20 * * 1-5"
     # Weekdays, Eastern Time. DST handled automatically.
     - cron: '30 10 * * 1-5'
       timezone: America/New_York
