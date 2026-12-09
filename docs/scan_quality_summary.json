@@ -1,13 +1,13 @@
 {
-  "scan_time": "2026-12-08 09:52:14 PM ET",
+  "scan_time": "2026-12-08 11:18:14 PM ET",
   "date": "2026-12-08",
   "regime": "NEUTRAL",
   "spy_rsi": 47.1,
   "time_quality": "CLOSING",
   "stocks_scanned": 386,
   "filtered": 186,
-  "alerts": 46,
-  "blocked": 14,
+  "alerts": 47,
+  "blocked": 12,
   "candidates": [
     {
       "ticker": "AMZN",
@@ -44,20 +44,12 @@
       "price": 283.31
     },
     {
-      "ticker": "CSCO",
-      "signal": "BOTTOM",
-      "sector": "XLK",
-      "stage": "5m_ONLY_15m_NO_MATCH",
-      "c5": 78,
-      "price": 117.01
-    },
-    {
       "ticker": "ABT",
       "signal": "BOTTOM",
       "sector": "XLV",
       "stage": "5m+15m_30m_NO_MATCH",
-      "c5": 52,
-      "c15": 52,
+      "c5": 36,
+      "c15": 36,
       "price": 107.69
     },
     {
@@ -101,15 +93,6 @@
       "stage": "5m_ONLY_15m_NO_MATCH",
       "c5": 57,
       "price": 805.89
-    },
-    {
-      "ticker": "GOOGL",
-      "signal": "BOTTOM",
-      "sector": "XLC",
-      "stage": "5m+15m_30m_NO_MATCH",
-      "c5": 55,
-      "c15": 57,
-      "price": 284.52
     },
     {
       "ticker": "META",
@@ -180,6 +163,15 @@
       "price": 334.71
     },
     {
+      "ticker": "SYK",
+      "signal": "TOP",
+      "sector": "XLV",
+      "stage": "5m+15m_30m_NO_MATCH",
+      "c5": 99,
+      "c15": 96,
+      "price": 305.72
+    },
+    {
       "ticker": "VRTX",
       "signal": "TOP",
       "sector": "XLV",
@@ -208,8 +200,8 @@
       "signal": "BOTTOM",
       "sector": "XLV",
       "stage": "5m_ONLY_15m_NO_MATCH",
-      "c5": 61,
-      "price": 267.59
+      "c5": 53,
+      "price": 267.62
     },
     {
       "ticker": "DUK",
@@ -225,7 +217,7 @@
       "sector": "XLF",
       "stage": "5m_ONLY_15m_NO_MATCH",
       "c5": 62,
-      "price": 181.08
+      "price": 181.09
     },
     {
       "ticker": "CMG",
@@ -250,6 +242,14 @@
       "stage": "5m_ONLY_15m_NO_MATCH",
       "c5": 41,
       "price": 553.49
+    },
+    {
+      "ticker": "AJG",
+      "signal": "BOTTOM",
+      "sector": "XLF",
+      "stage": "5m_ONLY_15m_NO_MATCH",
+      "c5": 51,
+      "price": 289.37
     },
     {
       "ticker": "SRE",
@@ -323,7 +323,7 @@
       "sector": "XLI",
       "stage": "5m_ONLY_15m_NO_MATCH",
       "c5": 83,
-      "price": 397.45
+      "price": 397.52
     },
     {
       "ticker": "ROK",
@@ -421,8 +421,8 @@
       "signal": "BOTTOM",
       "sector": "SPY",
       "stage": "5m_ONLY_15m_NO_MATCH",
-      "c5": 60,
-      "price": 81.5
+      "c5": 64,
+      "price": 81.51
     },
     {
       "ticker": "XOP",
@@ -529,7 +529,7 @@
       "sector": "SPY",
       "stage": "5m+15m_30m_NO_MATCH",
       "c5": 90,
-      "c15": 61,
+      "c15": 68,
       "price": 92.26
     },
     {
@@ -553,8 +553,8 @@
       "signal": "BOTTOM",
       "sector": "SPY",
       "stage": "5m+15m_30m_NO_MATCH",
-      "c5": 54,
-      "c15": 66,
+      "c5": 63,
+      "c15": 61,
       "price": 10.09
     },
     {
@@ -641,14 +641,6 @@
       "price": 43.38
     },
     {
-      "ticker": "FANG",
-      "signal": "BOTTOM",
-      "sector": "SPY",
-      "stage": "5m_ONLY_15m_NO_MATCH",
-      "c5": 39,
-      "price": 181.06
-    },
-    {
       "ticker": "PSX",
       "signal": "TOP",
       "sector": "SPY",
@@ -674,6 +666,15 @@
       "c5": 42,
       "c15": 42,
       "price": 256.69
+    },
+    {
+      "ticker": "JAZZ",
+      "signal": "BOTTOM",
+      "sector": "SPY",
+      "stage": "5m+15m_30m_NO_MATCH",
+      "c5": 58,
+      "c15": 36,
+      "price": 252.29
     }
   ],
   "blocked_alerts": [
@@ -704,19 +705,19 @@
       },
       "rqg_details": {
         "price": 129.72,
-        "vwap": 137.63,
-        "vwap_z": -9.67,
+        "vwap": 138.7,
+        "vwap_z": -14.25,
         "rsi2": 3.8,
         "rsi14": 36.8,
-        "macd_hist": -0.0697,
+        "macd_hist": -0.0698,
         "macd_hist_prev": -0.0669,
         "vol_ratio": 0.57,
         "rr": 0.0,
-        "vwap_slope_8bars_pct": -0.071,
+        "vwap_slope_8bars_pct": -0.08,
         "ema20_slope_8bars_pct": -0.297,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 358.8
+        "age_min": 445.0
       }
     },
     {
@@ -754,13 +755,13 @@
         "rsi14": 15.7,
         "macd_hist": -0.1865,
         "macd_hist_prev": -0.1504,
-        "vol_ratio": 6.05,
+        "vol_ratio": 6.04,
         "rr": 18.52,
         "vwap_slope_8bars_pct": -0.103,
         "ema20_slope_8bars_pct": -0.241,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 359.5
+        "age_min": 445.7
       }
     },
     {
@@ -793,64 +794,19 @@
       },
       "rqg_details": {
         "price": 78.93,
-        "vwap": 78.43,
-        "vwap_z": 4.17,
+        "vwap": 78.39,
+        "vwap_z": 4.51,
         "rsi2": 0.0,
         "rsi14": 32.5,
         "macd_hist": -0.0298,
         "macd_hist_prev": -0.0092,
         "vol_ratio": 5.98,
         "rr": 6.16,
-        "vwap_slope_8bars_pct": 0.032,
+        "vwap_slope_8bars_pct": 0.035,
         "ema20_slope_8bars_pct": -0.002,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 360.8
-      }
-    },
-    {
-      "ticker": "AJG",
-      "signal": "BOTTOM",
-      "sector": "XLF",
-      "price": 289.37,
-      "confidence": 61,
-      "mtf_status": "5m+15m+30m+60m",
-      "rqg_score": 45,
-      "rqg_label": "REJECT_TREND_DANGER",
-      "rqg_reasons": [
-        "LowerBandLocation",
-        "RSI2Exhausted",
-        "VolumeExpansion",
-        "BackInsideLowerBand",
-        "SectorStrong",
-        "MarketNotBearish",
-        "PositiveRelativeStrength",
-        "RR>=1.5",
-        "SellingStillExpanding"
-      ],
-      "rqg_buckets": {
-        "location": 8,
-        "divergence": 6,
-        "volume": 5,
-        "reclaim": 4,
-        "context": 15,
-        "risk_reward": 7
-      },
-      "rqg_details": {
-        "price": 289.37,
-        "vwap": 289.85,
-        "vwap_z": -1.24,
-        "rsi2": 0.0,
-        "rsi14": 39.5,
-        "macd_hist": -0.0375,
-        "macd_hist_prev": -0.0227,
-        "vol_ratio": 3.98,
-        "rr": 1.88,
-        "vwap_slope_8bars_pct": -0.006,
-        "ema20_slope_8bars_pct": -0.029,
-        "source": "yfinance",
-        "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 361.3
+        "age_min": 446.8
       }
     },
     {
@@ -889,13 +845,13 @@
         "rsi14": 15.5,
         "macd_hist": -0.3927,
         "macd_hist_prev": -0.2685,
-        "vol_ratio": 9.3,
+        "vol_ratio": 9.31,
         "rr": 9.03,
         "vwap_slope_8bars_pct": -0.056,
         "ema20_slope_8bars_pct": -0.219,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 361.4
+        "age_min": 447.3
       }
     },
     {
@@ -940,7 +896,7 @@
         "ema20_slope_8bars_pct": -0.104,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 361.8
+        "age_min": 447.7
       }
     },
     {
@@ -973,63 +929,18 @@
       "rqg_details": {
         "price": 21.84,
         "vwap": 21.46,
-        "vwap_z": 15.12,
+        "vwap_z": 15.21,
         "rsi2": 55.6,
         "rsi14": 61.3,
         "macd_hist": 0.0002,
         "macd_hist_prev": -0.0007,
         "vol_ratio": 8.11,
-        "rr": 38.12,
+        "rr": 38.38,
         "vwap_slope_8bars_pct": 0.047,
         "ema20_slope_8bars_pct": 0.062,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 363.1
-      }
-    },
-    {
-      "ticker": "MCHI",
-      "signal": "TOP",
-      "sector": "SPY",
-      "price": 47.28,
-      "confidence": 51,
-      "mtf_status": "5m+15m+30m+60m",
-      "rqg_score": 60,
-      "rqg_label": "REJECT_TREND_DANGER",
-      "rqg_reasons": [
-        "DeepAboveVWAP2\u03c3",
-        "UpperBandLocation",
-        "BearishDivergence",
-        "RSI2ExhaustedHigh",
-        "VolumeExpansion",
-        "SectorNeutral",
-        "MarketNotBullish",
-        "RR>=2",
-        "BuyingStillExpanding"
-      ],
-      "rqg_buckets": {
-        "location": 20,
-        "divergence": 16,
-        "volume": 5,
-        "reclaim": 0,
-        "context": 9,
-        "risk_reward": 10
-      },
-      "rqg_details": {
-        "price": 47.28,
-        "vwap": 47.08,
-        "vwap_z": 3.51,
-        "rsi2": 100.0,
-        "rsi14": 71.0,
-        "macd_hist": 0.0031,
-        "macd_hist_prev": 0.0019,
-        "vol_ratio": 5.84,
-        "rr": 13.33,
-        "vwap_slope_8bars_pct": 0.01,
-        "ema20_slope_8bars_pct": 0.058,
-        "source": "yfinance",
-        "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 363.4
+        "age_min": 449.0
       }
     },
     {
@@ -1074,7 +985,7 @@
         "ema20_slope_8bars_pct": 0.062,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 366.2
+        "age_min": 452.1
       }
     },
     {
@@ -1116,7 +1027,7 @@
         "ema20_slope_8bars_pct": -0.002,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 366.4
+        "age_min": 452.3
       }
     },
     {
@@ -1161,7 +1072,7 @@
         "ema20_slope_8bars_pct": 0.329,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 367.0
+        "age_min": 452.9
       }
     },
     {
@@ -1192,7 +1103,7 @@
       },
       "rqg_details": {
         "price": 267.6,
-        "vwap": 271.59,
+        "vwap": 271.58,
         "vwap_z": -2.72,
         "rsi2": 52.2,
         "rsi14": 63.7,
@@ -1200,11 +1111,11 @@
         "macd_hist_prev": 0.0116,
         "vol_ratio": 6.43,
         "rr": 3.97,
-        "vwap_slope_8bars_pct": -0.173,
+        "vwap_slope_8bars_pct": -0.172,
         "ema20_slope_8bars_pct": 0.159,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 367.1
+        "age_min": 453.0
       }
     },
     {
@@ -1248,7 +1159,7 @@
         "ema20_slope_8bars_pct": -0.211,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 367.5
+        "age_min": 453.4
       }
     },
     {
@@ -1279,7 +1190,7 @@
       },
       "rqg_details": {
         "price": 113.34,
-        "vwap": 115.76,
+        "vwap": 115.75,
         "vwap_z": -4.5,
         "rsi2": 70.5,
         "rsi14": 60.2,
@@ -1291,7 +1202,7 @@
         "ema20_slope_8bars_pct": 0.032,
         "source": "yfinance",
         "latest": "2026-12-08 03:55:00 PM ET",
-        "age_min": 367.9
+        "age_min": 453.6
       }
     }
   ],
@@ -1307,7 +1218,7 @@
       "session_spy_return": 0.135,
       "close": 166.77000427246094,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1321,7 +1232,7 @@
       "session_spy_return": 0.135,
       "close": 159.52999877929688,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1335,7 +1246,7 @@
       "session_spy_return": 0.135,
       "close": 56.349998474121094,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.9,
       "source": "yfinance"
     },
     {
@@ -1349,7 +1260,7 @@
       "session_spy_return": 0.135,
       "close": 117.19999694824219,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1363,7 +1274,7 @@
       "session_spy_return": 0.135,
       "close": 44.09000015258789,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.9,
       "source": "yfinance"
     },
     {
@@ -1377,7 +1288,7 @@
       "session_spy_return": 0.135,
       "close": 62.66999816894531,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1391,7 +1302,7 @@
       "session_spy_return": 0.135,
       "close": 51.119998931884766,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1405,7 +1316,7 @@
       "session_spy_return": 0.135,
       "close": 111.75,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1419,7 +1330,7 @@
       "session_spy_return": 0.135,
       "close": 43.709999084472656,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.9,
       "source": "yfinance"
     },
     {
@@ -1433,7 +1344,7 @@
       "session_spy_return": 0.135,
       "close": 92.01000213623047,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1447,7 +1358,7 @@
       "session_spy_return": 0.135,
       "close": 185.0800018310547,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     }
   ],
@@ -1465,7 +1376,7 @@
       "session_spy_return": 0.135,
       "close": 166.77000427246094,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1479,7 +1390,7 @@
       "session_spy_return": 0.135,
       "close": 159.52999877929688,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1493,7 +1404,7 @@
       "session_spy_return": 0.135,
       "close": 56.349998474121094,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.9,
       "source": "yfinance"
     }
   ],
@@ -1509,7 +1420,7 @@
       "session_spy_return": 0.135,
       "close": 43.709999084472656,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.9,
       "source": "yfinance"
     },
     {
@@ -1523,7 +1434,7 @@
       "session_spy_return": 0.135,
       "close": 92.01000213623047,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     },
     {
@@ -1537,12 +1448,25 @@
       "session_spy_return": 0.135,
       "close": 185.0800018310547,
       "latest": "2026-12-08 03:55:00 PM ET",
-      "age_min": 358.6,
+      "age_min": 444.8,
       "source": "yfinance"
     }
   ],
-  "previous_scan_time": "2026-12-08 08:29:40 PM ET",
+  "previous_scan_time": "2026-12-08 09:52:14 PM ET",
   "near_miss": [
+    {
+      "ticker": "SYK",
+      "signal": "TOP",
+      "c5": 99,
+      "sector": "XLV",
+      "sector_strength": "WEAK",
+      "stage": "5m+15m_30m_NO_MATCH",
+      "price": 305.72,
+      "rqg_score": 0,
+      "rqg_label": "NOT_REACHED",
+      "quality": "**",
+      "mtf_status": "partial"
+    },
     {
       "ticker": "ITB",
       "signal": "TOP",
@@ -1622,19 +1546,6 @@
       "mtf_status": "5m+15m+30m+60m"
     },
     {
-      "ticker": "AJG",
-      "signal": "BOTTOM",
-      "c5": 61,
-      "sector": "XLF",
-      "sector_strength": "STRONG",
-      "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-      "price": 289.37,
-      "rqg_score": 45,
-      "rqg_label": "REJECT_TREND_DANGER",
-      "quality": "*",
-      "mtf_status": "5m+15m+30m+60m"
-    },
-    {
       "ticker": "ACLS",
       "signal": "TOP",
       "c5": 58,
@@ -1646,19 +1557,6 @@
       "rqg_label": "REJECT_TREND_DANGER",
       "quality": "*",
       "mtf_status": "5m+15m+30m"
-    },
-    {
-      "ticker": "MCHI",
-      "signal": "TOP",
-      "c5": 51,
-      "sector": "SPY",
-      "sector_strength": "?",
-      "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-      "price": 47.28,
-      "rqg_score": 60,
-      "rqg_label": "REJECT_TREND_DANGER",
-      "quality": "*",
-      "mtf_status": "5m+15m+30m+60m"
     },
     {
       "ticker": "EW",
@@ -1739,13 +1637,13 @@
       "mtf_status": "5m+15m+30m"
     }
   ],
-  "near_miss_count": 15,
+  "near_miss_count": 14,
   "engine_reliability": {
     "version": "github-engine-reliability-r1",
-    "cache_hits": 385,
-    "download_cache_misses": 1211,
+    "cache_hits": 379,
+    "download_cache_misses": 1201,
     "cache_ttl_seconds": 30,
-    "scan_seconds": 645.91,
+    "scan_seconds": 630.48,
     "strategy_thresholds_changed": false,
     "confirmation_policy": "LEGACY_UNCHANGED",
     "vwap_policy": "LEGACY_CUMULATIVE_UNCHANGED",
@@ -1755,1367 +1653,6 @@
   },
   "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
   "summary_history": [
-    {
-      "scan_time": "2026-12-04 04:57:55 AM ET",
-      "date": "2026-12-04",
-      "regime": "BULLISH",
-      "spy_rsi": 68.1,
-      "time_quality": "OPENING_NOISE",
-      "stocks_scanned": 386,
-      "filtered": 224,
-      "alerts": 36,
-      "blocked": 8,
-      "candidates": [
-        {
-          "ticker": "CSCO",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 42,
-          "c15": 50,
-          "price": 109.08
-        },
-        {
-          "ticker": "MMM",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 81,
-          "price": 190.97
-        },
-        {
-          "ticker": "CAT",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 72,
-          "c15": 62,
-          "price": 596.1
-        },
-        {
-          "ticker": "XOM",
-          "signal": "BOTTOM",
-          "sector": "XLE",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 57,
-          "c15": 37,
-          "price": 161.36
-        },
-        {
-          "ticker": "AMD",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 490.29
-        },
-        {
-          "ticker": "INTU",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 50,
-          "price": 272.61
-        },
-        {
-          "ticker": "BKNG",
-          "signal": "BOTTOM",
-          "sector": "XLY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 46,
-          "price": 147.92
-        },
-        {
-          "ticker": "GE",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 48,
-          "price": 339.45
-        },
-        {
-          "ticker": "REGN",
-          "signal": "BOTTOM",
-          "sector": "XLV",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 40,
-          "price": 1001.29
-        },
-        {
-          "ticker": "LRCX",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 84,
-          "c15": 81,
-          "price": 211.06
-        },
-        {
-          "ticker": "PANW",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 57,
-          "c15": 36,
-          "price": 461.96
-        },
-        {
-          "ticker": "AMT",
-          "signal": "BOTTOM",
-          "sector": "XLRE",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 48,
-          "c15": 55,
-          "price": 181.85
-        },
-        {
-          "ticker": "CB",
-          "signal": "BOTTOM",
-          "sector": "XLF",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 45,
-          "price": 373.89
-        },
-        {
-          "ticker": "ICE",
-          "signal": "BOTTOM",
-          "sector": "XLF",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 57,
-          "price": 176.65
-        },
-        {
-          "ticker": "EOG",
-          "signal": "BOTTOM",
-          "sector": "XLE",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 149.75
-        },
-        {
-          "ticker": "APD",
-          "signal": "BOTTOM",
-          "sector": "XLB",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 323.55
-        },
-        {
-          "ticker": "PH",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 42,
-          "price": 960.34
-        },
-        {
-          "ticker": "CTAS",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 218.46
-        },
-        {
-          "ticker": "ORLY",
-          "signal": "BOTTOM",
-          "sector": "XLY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 67,
-          "c15": 46,
-          "price": 90.85
-        },
-        {
-          "ticker": "FAST",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 71,
-          "price": 53.62
-        },
-        {
-          "ticker": "CARR",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 92,
-          "c15": 87,
-          "price": 56.45
-        },
-        {
-          "ticker": "MPWR",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 1458.57
-        },
-        {
-          "ticker": "DECK",
-          "signal": "TOP",
-          "sector": "XLY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 38,
-          "price": 80.97
-        },
-        {
-          "ticker": "PWR",
-          "signal": "BOTTOM",
-          "sector": "XLI",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 61,
-          "c15": 36,
-          "price": 679.77
-        },
-        {
-          "ticker": "VMC",
-          "signal": "BOTTOM",
-          "sector": "XLB",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 41,
-          "price": 290.05
-        },
-        {
-          "ticker": "ENTG",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 170.79
-        },
-        {
-          "ticker": "ONTO",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 62,
-          "c15": 57,
-          "price": 203.08
-        },
-        {
-          "ticker": "DIA",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 46,
-          "price": 511.64
-        },
-        {
-          "ticker": "XLI",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 48,
-          "c15": 36,
-          "price": 172.31
-        },
-        {
-          "ticker": "GRID",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 46,
-          "c15": 69,
-          "price": 164.74
-        },
-        {
-          "ticker": "BOTZ",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 61,
-          "price": 31.48
-        },
-        {
-          "ticker": "ITA",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 81,
-          "price": 73.76
-        },
-        {
-          "ticker": "CIBR",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 46,
-          "c15": 36,
-          "price": 110.75
-        },
-        {
-          "ticker": "COPX",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 57,
-          "c15": 57,
-          "price": 64.37
-        },
-        {
-          "ticker": "SIL",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 42,
-          "c15": 57,
-          "price": 72.39
-        },
-        {
-          "ticker": "TLT",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 62,
-          "price": 79.87
-        },
-        {
-          "ticker": "LQD",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 40,
-          "price": 102.99
-        },
-        {
-          "ticker": "GLD",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 73,
-          "c15": 63,
-          "price": 342.7
-        },
-        {
-          "ticker": "SLV",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 62,
-          "c15": 57,
-          "price": 41.53
-        },
-        {
-          "ticker": "EWG",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 41,
-          "c15": 53,
-          "price": 40.5
-        },
-        {
-          "ticker": "EWS",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 46,
-          "price": 28.49
-        },
-        {
-          "ticker": "TNA",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 54.42
-        },
-        {
-          "ticker": "TZA",
-          "signal": "TOP",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 35,
-          "c15": 35,
-          "price": 46.75
-        },
-        {
-          "ticker": "SOXS",
-          "signal": "TOP",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 35,
-          "price": 38.84
-        },
-        {
-          "ticker": "FNGU",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 84,
-          "c15": 83,
-          "price": 21.57
-        },
-        {
-          "ticker": "FAZ",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 64,
-          "c15": 40,
-          "price": 32.93
-        },
-        {
-          "ticker": "SPXU",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 36,
-          "price": 37.24
-        },
-        {
-          "ticker": "UDOW",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 62.0
-        },
-        {
-          "ticker": "LCID",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 44,
-          "price": 2.83
-        },
-        {
-          "ticker": "CRWD",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 62,
-          "c15": 57,
-          "price": 271.58
-        },
-        {
-          "ticker": "SNOW",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 46,
-          "c15": 40,
-          "price": 283.67
-        },
-        {
-          "ticker": "NET",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 64,
-          "price": 373.55
-        },
-        {
-          "ticker": "DDOG",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 46,
-          "price": 190.62
-        },
-        {
-          "ticker": "HUBS",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 191.42
-        },
-        {
-          "ticker": "MPC",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 57,
-          "price": 375.54
-        },
-        {
-          "ticker": "AR",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 36,
-          "price": 37.6
-        },
-        {
-          "ticker": "CHRD",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 46,
-          "price": 128.68
-        },
-        {
-          "ticker": "ALGN",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 154.9
-        },
-        {
-          "ticker": "BMRN",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 66.7
-        },
-        {
-          "ticker": "PCVX",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 58,
-          "price": 52.89
-        },
-        {
-          "ticker": "ON",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 71.56
-        },
-        {
-          "ticker": "NXPI",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 286.91
-        },
-        {
-          "ticker": "GFS",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 41.13
-        },
-        {
-          "ticker": "SITM",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 472.36
-        },
-        {
-          "ticker": "FIVE",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 68,
-          "c15": 42,
-          "price": 214.0
-        },
-        {
-          "ticker": "LULU",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "c5": 36,
-          "c15": 40,
-          "price": 103.12
-        },
-        {
-          "ticker": "ENPH",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 84,
-          "price": 22.81
-        },
-        {
-          "ticker": "XPEV",
-          "signal": "TOP",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 35,
-          "price": 8.23
-        },
-        {
-          "ticker": "TME",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 39,
-          "price": 9.79
-        },
-        {
-          "ticker": "BAC",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 37,
-          "price": 47.49
-        },
-        {
-          "ticker": "TMUS",
-          "signal": "TOP",
-          "sector": "SPY",
-          "stage": "5m_ONLY_15m_NO_MATCH",
-          "c5": 35,
-          "price": 168.74
-        }
-      ],
-      "blocked_alerts": [
-        {
-          "ticker": "META",
-          "signal": "BOTTOM",
-          "sector": "XLC",
-          "price": 627.51,
-          "confidence": 40,
-          "mtf_status": "5m+15m+30m",
-          "rqg_score": 54,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "rqg_reasons": [
-            "DeepBelowVWAP2\u03c3",
-            "LowerBandLocation",
-            "BullishDivergence",
-            "VolumeExpansion",
-            "SectorNeutral",
-            "MarketNotBearish",
-            "RR>=2",
-            "SellingStillExpanding"
-          ],
-          "rqg_buckets": {
-            "location": 20,
-            "divergence": 10,
-            "volume": 5,
-            "reclaim": 0,
-            "context": 9,
-            "risk_reward": 10
-          },
-          "rqg_details": {
-            "price": 627.51,
-            "vwap": 636.56,
-            "vwap_z": -6.84,
-            "rsi2": 28.6,
-            "rsi14": 36.4,
-            "macd_hist": -0.1036,
-            "macd_hist_prev": 0.0047,
-            "vol_ratio": 10.21,
-            "rr": 13.09,
-            "vwap_slope_8bars_pct": -0.075,
-            "ema20_slope_8bars_pct": -0.06,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 784.6
-          }
-        },
-        {
-          "ticker": "KEYS",
-          "signal": "BOTTOM",
-          "sector": "XLK",
-          "price": 303.16,
-          "confidence": 57,
-          "mtf_status": "5m+15m+30m+60m",
-          "rqg_score": 45,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "rqg_reasons": [
-            "LowerBandLocation",
-            "RSI2Exhausted",
-            "VolumeExpansion",
-            "ReclaimedVWAP",
-            "SectorNeutral",
-            "MarketNotBearish",
-            "PositiveRelativeStrength",
-            "RR>=2",
-            "SellingStillExpanding"
-          ],
-          "rqg_buckets": {
-            "location": 8,
-            "divergence": 6,
-            "volume": 5,
-            "reclaim": 4,
-            "context": 12,
-            "risk_reward": 10
-          },
-          "rqg_details": {
-            "price": 303.16,
-            "vwap": 293.78,
-            "vwap_z": 4.32,
-            "rsi2": 0.0,
-            "rsi14": 20.3,
-            "macd_hist": -0.2623,
-            "macd_hist_prev": -0.2496,
-            "vol_ratio": 6.55,
-            "rr": 7.76,
-            "vwap_slope_8bars_pct": 0.145,
-            "ema20_slope_8bars_pct": -0.426,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 786.2
-          }
-        },
-        {
-          "ticker": "LNG",
-          "signal": "BOTTOM",
-          "sector": "XLE",
-          "price": 323.5,
-          "confidence": 60,
-          "mtf_status": "5m+15m+30m+60m",
-          "rqg_score": 44,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "rqg_reasons": [
-            "LowerBandLocation",
-            "VolumeExpansion",
-            "BackInsideLowerBand",
-            "ReclaimedVWAP",
-            "WeakSectorButStockOverride",
-            "MarketNotBearish",
-            "PositiveRelativeStrength",
-            "RR>=2",
-            "SellingStillExpanding"
-          ],
-          "rqg_buckets": {
-            "location": 8,
-            "divergence": 0,
-            "volume": 5,
-            "reclaim": 8,
-            "context": 13,
-            "risk_reward": 10
-          },
-          "rqg_details": {
-            "price": 323.5,
-            "vwap": 318.3,
-            "vwap_z": 8.37,
-            "rsi2": 39.2,
-            "rsi14": 29.1,
-            "macd_hist": -0.117,
-            "macd_hist_prev": -0.091,
-            "vol_ratio": 6.99,
-            "rr": 5.74,
-            "vwap_slope_8bars_pct": 0.088,
-            "ema20_slope_8bars_pct": -0.115,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 786.6
-          }
-        },
-        {
-          "ticker": "ERX",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "price": 102.22,
-          "confidence": 45,
-          "mtf_status": "5m+15m+30m+60m",
-          "rqg_score": 47,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "rqg_reasons": [
-            "BelowVWAPStretch",
-            "LowerBandLocation",
-            "VolumeExpansion",
-            "BackInsideLowerBand",
-            "SectorNeutral",
-            "MarketNotBearish",
-            "PositiveRelativeStrength",
-            "RR>=2",
-            "SellingStillExpanding"
-          ],
-          "rqg_buckets": {
-            "location": 16,
-            "divergence": 0,
-            "volume": 5,
-            "reclaim": 4,
-            "context": 12,
-            "risk_reward": 10
-          },
-          "rqg_details": {
-            "price": 102.22,
-            "vwap": 102.87,
-            "vwap_z": -1.68,
-            "rsi2": 22.9,
-            "rsi14": 21.8,
-            "macd_hist": -0.0519,
-            "macd_hist_prev": -0.0481,
-            "vol_ratio": 5.68,
-            "rr": 40.72,
-            "vwap_slope_8bars_pct": -0.014,
-            "ema20_slope_8bars_pct": -0.34,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 789.3
-          }
-        },
-        {
-          "ticker": "DRIV",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "price": 27.82,
-          "confidence": 71,
-          "mtf_status": "5m+15m+30m+60m",
-          "rqg_score": 36,
-          "rqg_label": "WATCH_ONLY",
-          "rqg_reasons": [
-            "LowerBandLocation",
-            "MACDHistImproving",
-            "ReclaimEMA8",
-            "BackInsideLowerBand",
-            "ReclaimedVWAP",
-            "SectorNeutral",
-            "MarketNotBearish",
-            "PositiveRelativeStrength"
-          ],
-          "rqg_buckets": {
-            "location": 8,
-            "divergence": 4,
-            "volume": 0,
-            "reclaim": 12,
-            "context": 12,
-            "risk_reward": 0
-          },
-          "rqg_details": {
-            "price": 27.82,
-            "vwap": 27.44,
-            "vwap_z": 2.15,
-            "rsi2": 24.0,
-            "rsi14": 41.7,
-            "macd_hist": -0.0103,
-            "macd_hist_prev": -0.012,
-            "vol_ratio": 0.56,
-            "rr": 0.0,
-            "vwap_slope_8bars_pct": 0.031,
-            "ema20_slope_8bars_pct": 0.104,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 789.7
-          }
-        },
-        {
-          "ticker": "DVN",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "price": 43.42,
-          "confidence": 49,
-          "mtf_status": "5m+15m+30m",
-          "rqg_score": 57,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "rqg_reasons": [
-            "DeepBelowVWAP2\u03c3",
-            "LowerBandLocation",
-            "BullishDivergence",
-            "RSI2Low",
-            "VolumeExpansion",
-            "SectorNeutral",
-            "MarketNotBearish",
-            "RR>=2",
-            "SellingStillExpanding"
-          ],
-          "rqg_buckets": {
-            "location": 20,
-            "divergence": 13,
-            "volume": 5,
-            "reclaim": 0,
-            "context": 9,
-            "risk_reward": 10
-          },
-          "rqg_details": {
-            "price": 43.42,
-            "vwap": 44.26,
-            "vwap_z": -4.19,
-            "rsi2": 8.7,
-            "rsi14": 26.3,
-            "macd_hist": -0.006,
-            "macd_hist_prev": -0.0013,
-            "vol_ratio": 5.4,
-            "rr": 47.68,
-            "vwap_slope_8bars_pct": -0.083,
-            "ema20_slope_8bars_pct": -0.246,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 790.5
-          }
-        },
-        {
-          "ticker": "APA",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "price": 45.21,
-          "confidence": 47,
-          "mtf_status": "5m+15m+30m",
-          "rqg_score": 60,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "rqg_reasons": [
-            "DeepBelowVWAP2\u03c3",
-            "LowerBandLocation",
-            "BullishDivergence",
-            "RSI2Exhausted",
-            "VolumeExpansion",
-            "SectorNeutral",
-            "MarketNotBearish",
-            "RR>=2",
-            "SellingStillExpanding"
-          ],
-          "rqg_buckets": {
-            "location": 20,
-            "divergence": 16,
-            "volume": 5,
-            "reclaim": 0,
-            "context": 9,
-            "risk_reward": 10
-          },
-          "rqg_details": {
-            "price": 45.21,
-            "vwap": 47.13,
-            "vwap_z": -6.69,
-            "rsi2": 0.0,
-            "rsi14": 14.5,
-            "macd_hist": -0.0305,
-            "macd_hist_prev": -0.0243,
-            "vol_ratio": 5.03,
-            "rr": 47.89,
-            "vwap_slope_8bars_pct": -0.256,
-            "ema20_slope_8bars_pct": -0.526,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 790.7
-          }
-        },
-        {
-          "ticker": "SM",
-          "signal": "BOTTOM",
-          "sector": "SPY",
-          "price": 29.24,
-          "confidence": 55,
-          "mtf_status": "5m+15m+30m+60m",
-          "rqg_score": 64,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "rqg_reasons": [
-            "DeepBelowVWAP2\u03c3",
-            "LowerBandLocation",
-            "BullishDivergence",
-            "RSI2Exhausted",
-            "VolumeExpansion",
-            "BackInsideLowerBand",
-            "SectorNeutral",
-            "MarketNotBearish",
-            "RR>=2",
-            "SellingStillExpanding"
-          ],
-          "rqg_buckets": {
-            "location": 20,
-            "divergence": 16,
-            "volume": 5,
-            "reclaim": 4,
-            "context": 9,
-            "risk_reward": 10
-          },
-          "rqg_details": {
-            "price": 29.24,
-            "vwap": 30.32,
-            "vwap_z": -8.08,
-            "rsi2": 0.0,
-            "rsi14": 24.5,
-            "macd_hist": -0.0122,
-            "macd_hist_prev": -0.0102,
-            "vol_ratio": 5.52,
-            "rr": 10.02,
-            "vwap_slope_8bars_pct": -0.181,
-            "ema20_slope_8bars_pct": -0.355,
-            "source": "yfinance",
-            "latest": "2026-12-03 03:55:00 PM ET",
-            "age_min": 790.8
-          }
-        }
-      ],
-      "sectors": [
-        {
-          "sector": "XLV",
-          "strength": "STRONG",
-          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.193%; sector recent=+0.275%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.193,
-          "sector_return": 0.275,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 182.5,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLRE",
-          "strength": "STRONG",
-          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.192%; sector recent=+0.273%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.192,
-          "sector_return": 0.273,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 43.90999984741211,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLF",
-          "strength": "STRONG",
-          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.176%; sector recent=+0.257%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.176,
-          "sector_return": 0.257,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 56.59000015258789,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLK",
-          "strength": "NEUTRAL",
-          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is +0.033%; sector recent=+0.114%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.033,
-          "sector_return": 0.114,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 167.0500030517578,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLB",
-          "strength": "NEUTRAL",
-          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is +0.005%; sector recent=+0.086%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.005,
-          "sector_return": 0.086,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 52.189998626708984,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLP",
-          "strength": "NEUTRAL",
-          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is +0.001%; sector recent=+0.082%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.001,
-          "sector_return": 0.082,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 91.66999816894531,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLU",
-          "strength": "NEUTRAL",
-          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is -0.014%; sector recent=+0.067%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.014,
-          "sector_return": 0.067,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 44.63999938964844,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLC",
-          "strength": "NEUTRAL",
-          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is -0.063%; sector recent=+0.018%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.063,
-          "sector_return": 0.018,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 108.61000061035156,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLY",
-          "strength": "WEAK",
-          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.205%; sector recent=-0.124%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.205,
-          "sector_return": -0.124,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 120.75,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLI",
-          "strength": "WEAK",
-          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.417%; sector recent=-0.335%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.417,
-          "sector_return": -0.335,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 172.30999755859375,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLE",
-          "strength": "WEAK",
-          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.604%; sector recent=-0.523%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.604,
-          "sector_return": -0.523,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 62.81999969482422,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        }
-      ],
-      "rqg_gate": true,
-      "rqg_threshold": 40,
-      "leaders_recent": [
-        {
-          "sector": "XLV",
-          "strength": "STRONG",
-          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.193%; sector recent=+0.275%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.193,
-          "sector_return": 0.275,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 182.5,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLRE",
-          "strength": "STRONG",
-          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.192%; sector recent=+0.273%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.192,
-          "sector_return": 0.273,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 43.90999984741211,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLF",
-          "strength": "STRONG",
-          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.176%; sector recent=+0.257%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": 0.176,
-          "sector_return": 0.257,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 56.59000015258789,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        }
-      ],
-      "laggards_recent": [
-        {
-          "sector": "XLY",
-          "strength": "WEAK",
-          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.205%; sector recent=-0.124%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.205,
-          "sector_return": -0.124,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 120.75,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLI",
-          "strength": "WEAK",
-          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.417%; sector recent=-0.335%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.417,
-          "sector_return": -0.335,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 172.30999755859375,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        },
-        {
-          "sector": "XLE",
-          "strength": "WEAK",
-          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.604%; sector recent=-0.523%, SPY recent=+0.081%; whole-day sector=+0.000% vs SPY=+0.000%",
-          "diff": -0.604,
-          "sector_return": -0.523,
-          "spy_return": 0.081,
-          "session_return": 0.0,
-          "session_spy_return": 0.0,
-          "close": 62.81999969482422,
-          "latest": "2026-12-03 03:55:00 PM ET",
-          "age_min": 784.0,
-          "source": "yfinance"
-        }
-      ],
-      "previous_scan_time": "2026-12-04 04:39:11 AM ET",
-      "near_miss": [
-        {
-          "ticker": "CARR",
-          "signal": "BOTTOM",
-          "c5": 92,
-          "sector": "XLI",
-          "sector_strength": "WEAK",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "price": 56.45,
-          "rqg_score": 0,
-          "rqg_label": "NOT_REACHED",
-          "quality": "**",
-          "mtf_status": "partial"
-        },
-        {
-          "ticker": "LRCX",
-          "signal": "BOTTOM",
-          "c5": 84,
-          "sector": "XLK",
-          "sector_strength": "NEUTRAL",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "price": 211.06,
-          "rqg_score": 0,
-          "rqg_label": "NOT_REACHED",
-          "quality": "*",
-          "mtf_status": "partial"
-        },
-        {
-          "ticker": "FNGU",
-          "signal": "BOTTOM",
-          "c5": 84,
-          "sector": "SPY",
-          "sector_strength": "?",
-          "stage": "5m+15m_30m_NO_MATCH",
-          "price": 21.57,
-          "rqg_score": 0,
-          "rqg_label": "NOT_REACHED",
-          "quality": "*",
-          "mtf_status": "partial"
-        },
-        {
-          "ticker": "LNG",
-          "signal": "BOTTOM",
-          "c5": 60,
-          "sector": "XLE",
-          "sector_strength": "WEAK",
-          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-          "price": 323.5,
-          "rqg_score": 44,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "quality": "*",
-          "mtf_status": "5m+15m+30m+60m"
-        },
-        {
-          "ticker": "KEYS",
-          "signal": "BOTTOM",
-          "c5": 57,
-          "sector": "XLK",
-          "sector_strength": "NEUTRAL",
-          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-          "price": 303.16,
-          "rqg_score": 45,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "quality": "*",
-          "mtf_status": "5m+15m+30m+60m"
-        },
-        {
-          "ticker": "SM",
-          "signal": "BOTTOM",
-          "c5": 55,
-          "sector": "SPY",
-          "sector_strength": "?",
-          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-          "price": 29.24,
-          "rqg_score": 64,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "quality": "*",
-          "mtf_status": "5m+15m+30m+60m"
-        },
-        {
-          "ticker": "DVN",
-          "signal": "BOTTOM",
-          "c5": 49,
-          "sector": "SPY",
-          "sector_strength": "?",
-          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-          "price": 43.42,
-          "rqg_score": 57,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "quality": "*",
-          "mtf_status": "5m+15m+30m"
-        },
-        {
-          "ticker": "APA",
-          "signal": "BOTTOM",
-          "c5": 47,
-          "sector": "SPY",
-          "sector_strength": "?",
-          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-          "price": 45.21,
-          "rqg_score": 60,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "quality": "*",
-          "mtf_status": "5m+15m+30m"
-        },
-        {
-          "ticker": "ERX",
-          "signal": "BOTTOM",
-          "c5": 45,
-          "sector": "SPY",
-          "sector_strength": "?",
-          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-          "price": 102.22,
-          "rqg_score": 47,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "quality": "*",
-          "mtf_status": "5m+15m+30m+60m"
-        },
-        {
-          "ticker": "META",
-          "signal": "BOTTOM",
-          "c5": 40,
-          "sector": "XLC",
-          "sector_strength": "NEUTRAL",
-          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
-          "price": 627.51,
-          "rqg_score": 54,
-          "rqg_label": "REJECT_TREND_DANGER",
-          "quality": "*",
-          "mtf_status": "5m+15m+30m"
-        }
-      ],
-      "near_miss_count": 10,
-      "engine_reliability": {
-        "version": "github-engine-reliability-r1",
-        "cache_hits": 282,
-        "download_cache_misses": 1151,
-        "cache_ttl_seconds": 30,
-        "scan_seconds": 544.92,
-        "strategy_thresholds_changed": false,
-        "confirmation_policy": "LEGACY_UNCHANGED",
-        "vwap_policy": "LEGACY_CUMULATIVE_UNCHANGED",
-        "outcome_policy": "LEGACY_DIRECTIONAL_NOT_TRADE_VALIDATED",
-        "actual_rqg_min_score": 40,
-        "actual_confirmation_calls": 3
-      },
-      "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY"
-    },
     {
       "scan_time": "2026-12-04 05:13:38 AM ET",
       "date": "2026-12-04",
@@ -14253,6 +12790,1661 @@
         "download_cache_misses": 1211,
         "cache_ttl_seconds": 30,
         "scan_seconds": 645.91,
+        "strategy_thresholds_changed": false,
+        "confirmation_policy": "LEGACY_UNCHANGED",
+        "vwap_policy": "LEGACY_CUMULATIVE_UNCHANGED",
+        "outcome_policy": "LEGACY_DIRECTIONAL_NOT_TRADE_VALIDATED",
+        "actual_rqg_min_score": 40,
+        "actual_confirmation_calls": 3
+      },
+      "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY"
+    },
+    {
+      "scan_time": "2026-12-08 11:18:14 PM ET",
+      "date": "2026-12-08",
+      "regime": "NEUTRAL",
+      "spy_rsi": 47.1,
+      "time_quality": "CLOSING",
+      "stocks_scanned": 386,
+      "filtered": 186,
+      "alerts": 47,
+      "blocked": 12,
+      "candidates": [
+        {
+          "ticker": "AMZN",
+          "signal": "BOTTOM",
+          "sector": "XLY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 71,
+          "price": 259.21
+        },
+        {
+          "ticker": "JNJ",
+          "signal": "BOTTOM",
+          "sector": "XLV",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 37,
+          "price": 267.77
+        },
+        {
+          "ticker": "HD",
+          "signal": "TOP",
+          "sector": "XLY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 51,
+          "c15": 48,
+          "price": 348.42
+        },
+        {
+          "ticker": "MCD",
+          "signal": "TOP",
+          "sector": "XLY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 48,
+          "c15": 47,
+          "price": 283.31
+        },
+        {
+          "ticker": "ABT",
+          "signal": "BOTTOM",
+          "sector": "XLV",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 36,
+          "c15": 36,
+          "price": 107.69
+        },
+        {
+          "ticker": "VZ",
+          "signal": "BOTTOM",
+          "sector": "XLC",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 70,
+          "price": 49.03
+        },
+        {
+          "ticker": "SHW",
+          "signal": "TOP",
+          "sector": "XLB",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 55,
+          "c15": 73,
+          "price": 354.55
+        },
+        {
+          "ticker": "DOW",
+          "signal": "TOP",
+          "sector": "XLI",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 57,
+          "price": 28.36
+        },
+        {
+          "ticker": "AXP",
+          "signal": "TOP",
+          "sector": "XLF",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 59,
+          "c15": 47,
+          "price": 309.88
+        },
+        {
+          "ticker": "GS",
+          "signal": "TOP",
+          "sector": "XLF",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 57,
+          "price": 805.89
+        },
+        {
+          "ticker": "META",
+          "signal": "BOTTOM",
+          "sector": "XLC",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 45,
+          "c15": 54,
+          "price": 660.37
+        },
+        {
+          "ticker": "XOM",
+          "signal": "BOTTOM",
+          "sector": "XLE",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 62,
+          "price": 162.75
+        },
+        {
+          "ticker": "TMO",
+          "signal": "BOTTOM",
+          "sector": "XLV",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 72,
+          "c15": 80,
+          "price": 713.92
+        },
+        {
+          "ticker": "DHR",
+          "signal": "BOTTOM",
+          "sector": "XLV",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 67,
+          "c15": 80,
+          "price": 235.59
+        },
+        {
+          "ticker": "NFLX",
+          "signal": "BOTTOM",
+          "sector": "XLC",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 54,
+          "price": 59.44
+        },
+        {
+          "ticker": "NEE",
+          "signal": "TOP",
+          "sector": "XLU",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 55,
+          "price": 85.39
+        },
+        {
+          "ticker": "ISRG",
+          "signal": "TOP",
+          "sector": "XLV",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 53,
+          "price": 423.15
+        },
+        {
+          "ticker": "GE",
+          "signal": "TOP",
+          "sector": "XLI",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 43,
+          "c15": 50,
+          "price": 334.71
+        },
+        {
+          "ticker": "SYK",
+          "signal": "TOP",
+          "sector": "XLV",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 99,
+          "c15": 96,
+          "price": 305.72
+        },
+        {
+          "ticker": "VRTX",
+          "signal": "TOP",
+          "sector": "XLV",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 41,
+          "price": 539.85
+        },
+        {
+          "ticker": "KLAC",
+          "signal": "BOTTOM",
+          "sector": "XLK",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 41,
+          "price": 139.64
+        },
+        {
+          "ticker": "SNPS",
+          "signal": "TOP",
+          "sector": "XLK",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 37,
+          "price": 420.24
+        },
+        {
+          "ticker": "CI",
+          "signal": "BOTTOM",
+          "sector": "XLV",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 53,
+          "price": 267.62
+        },
+        {
+          "ticker": "DUK",
+          "signal": "TOP",
+          "sector": "XLU",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 36,
+          "price": 130.65
+        },
+        {
+          "ticker": "ICE",
+          "signal": "BOTTOM",
+          "sector": "XLF",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 62,
+          "price": 181.09
+        },
+        {
+          "ticker": "CMG",
+          "signal": "TOP",
+          "sector": "XLY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 42,
+          "price": 38.15
+        },
+        {
+          "ticker": "ORLY",
+          "signal": "BOTTOM",
+          "sector": "XLY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 65,
+          "price": 90.07
+        },
+        {
+          "ticker": "MSI",
+          "signal": "BOTTOM",
+          "sector": "XLK",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 41,
+          "price": 553.49
+        },
+        {
+          "ticker": "AJG",
+          "signal": "BOTTOM",
+          "sector": "XLF",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 51,
+          "price": 289.37
+        },
+        {
+          "ticker": "SRE",
+          "signal": "TOP",
+          "sector": "XLU",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 40,
+          "c15": 45,
+          "price": 80.87
+        },
+        {
+          "ticker": "HCA",
+          "signal": "TOP",
+          "sector": "XLV",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 45,
+          "price": 466.82
+        },
+        {
+          "ticker": "KMB",
+          "signal": "BOTTOM",
+          "sector": "XLP",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 40,
+          "price": 108.21
+        },
+        {
+          "ticker": "RSG",
+          "signal": "BOTTOM",
+          "sector": "XLI",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 54,
+          "price": 249.98
+        },
+        {
+          "ticker": "ODFL",
+          "signal": "TOP",
+          "sector": "XLI",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 52,
+          "price": 174.48
+        },
+        {
+          "ticker": "FICO",
+          "signal": "TOP",
+          "sector": "XLK",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 63,
+          "c15": 54,
+          "price": 644.09
+        },
+        {
+          "ticker": "OTIS",
+          "signal": "TOP",
+          "sector": "XLRE",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 90,
+          "price": 73.55
+        },
+        {
+          "ticker": "TT",
+          "signal": "BOTTOM",
+          "sector": "XLI",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 44,
+          "price": 408.7
+        },
+        {
+          "ticker": "AXON",
+          "signal": "BOTTOM",
+          "sector": "XLI",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 83,
+          "price": 397.52
+        },
+        {
+          "ticker": "ROK",
+          "signal": "TOP",
+          "sector": "XLI",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 36,
+          "price": 394.24
+        },
+        {
+          "ticker": "URI",
+          "signal": "BOTTOM",
+          "sector": "XLI",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 44,
+          "price": 1127.01
+        },
+        {
+          "ticker": "PODD",
+          "signal": "TOP",
+          "sector": "XLV",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 43,
+          "price": 137.56
+        },
+        {
+          "ticker": "TER",
+          "signal": "BOTTOM",
+          "sector": "XLK",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 42,
+          "price": 221.44
+        },
+        {
+          "ticker": "XLV",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 44,
+          "price": 185.08
+        },
+        {
+          "ticker": "XLP",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 49,
+          "c15": 40,
+          "price": 92.01
+        },
+        {
+          "ticker": "XLC",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 52,
+          "c15": 63,
+          "price": 111.75
+        },
+        {
+          "ticker": "BOTZ",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 45,
+          "price": 30.2
+        },
+        {
+          "ticker": "TAN",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 40,
+          "price": 37.46
+        },
+        {
+          "ticker": "HACK",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 67,
+          "price": 144.89
+        },
+        {
+          "ticker": "REMX",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 84,
+          "c15": 61,
+          "price": 44.84
+        },
+        {
+          "ticker": "GDX",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 64,
+          "price": 81.51
+        },
+        {
+          "ticker": "XOP",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 54,
+          "price": 169.67
+        },
+        {
+          "ticker": "TLT",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 72,
+          "c15": 50,
+          "price": 80.38
+        },
+        {
+          "ticker": "LQD",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 64,
+          "c15": 53,
+          "price": 103.21
+        },
+        {
+          "ticker": "SLV",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 36,
+          "price": 40.73
+        },
+        {
+          "ticker": "EWH",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 72,
+          "price": 22.67
+        },
+        {
+          "ticker": "EPI",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 36,
+          "price": 45.67
+        },
+        {
+          "ticker": "FNGU",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 38,
+          "price": 19.97
+        },
+        {
+          "ticker": "ERX",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 42,
+          "price": 101.65
+        },
+        {
+          "ticker": "DUST",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 58,
+          "price": 40.32
+        },
+        {
+          "ticker": "DRIP",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 43,
+          "price": 40.6
+        },
+        {
+          "ticker": "BLOK",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 38,
+          "price": 43.65
+        },
+        {
+          "ticker": "DFEN",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 45,
+          "c15": 56,
+          "price": 51.37
+        },
+        {
+          "ticker": "ITB",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 90,
+          "c15": 68,
+          "price": 92.26
+        },
+        {
+          "ticker": "AMLP",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 53,
+          "price": 50.16
+        },
+        {
+          "ticker": "WEAT",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 50,
+          "price": 21.06
+        },
+        {
+          "ticker": "UNG",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 63,
+          "c15": 61,
+          "price": 10.09
+        },
+        {
+          "ticker": "PLTR",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 36,
+          "price": 184.34
+        },
+        {
+          "ticker": "COIN",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 44,
+          "price": 98.62
+        },
+        {
+          "ticker": "ZM",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 39,
+          "price": 95.69
+        },
+        {
+          "ticker": "CRWD",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 60,
+          "price": 257.19
+        },
+        {
+          "ticker": "MDB",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 90,
+          "c15": 90,
+          "price": 268.73
+        },
+        {
+          "ticker": "LYFT",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 44,
+          "c15": 43,
+          "price": 15.42
+        },
+        {
+          "ticker": "DASH",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 48,
+          "price": 174.0
+        },
+        {
+          "ticker": "PATH",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 68,
+          "price": 10.36
+        },
+        {
+          "ticker": "BILL",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 36,
+          "c15": 36,
+          "price": 62.0
+        },
+        {
+          "ticker": "DVN",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m_ONLY_15m_NO_MATCH",
+          "c5": 42,
+          "price": 43.38
+        },
+        {
+          "ticker": "PSX",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 78,
+          "c15": 54,
+          "price": 247.07
+        },
+        {
+          "ticker": "GPOR",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 40,
+          "c15": 40,
+          "price": 160.68
+        },
+        {
+          "ticker": "MRNA",
+          "signal": "TOP",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 42,
+          "c15": 42,
+          "price": 256.69
+        },
+        {
+          "ticker": "JAZZ",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "c5": 58,
+          "c15": 36,
+          "price": 252.29
+        }
+      ],
+      "blocked_alerts": [
+        {
+          "ticker": "NVDA",
+          "signal": "TOP",
+          "sector": "XLK",
+          "price": 129.72,
+          "confidence": 60,
+          "mtf_status": "5m+15m+30m",
+          "rqg_score": 28,
+          "rqg_label": "REJECT_LOW_QUALITY",
+          "rqg_reasons": [
+            "MACDHistWeakening",
+            "CloseBelowPriorLow",
+            "LostEMA8",
+            "LostVWAP",
+            "MarketNotBullish",
+            "NegativeRelativeStrength"
+          ],
+          "rqg_buckets": {
+            "location": 0,
+            "divergence": 4,
+            "volume": 0,
+            "reclaim": 16,
+            "context": 8,
+            "risk_reward": 0
+          },
+          "rqg_details": {
+            "price": 129.72,
+            "vwap": 138.7,
+            "vwap_z": -14.25,
+            "rsi2": 3.8,
+            "rsi14": 36.8,
+            "macd_hist": -0.0698,
+            "macd_hist_prev": -0.0669,
+            "vol_ratio": 0.57,
+            "rr": 0.0,
+            "vwap_slope_8bars_pct": -0.08,
+            "ema20_slope_8bars_pct": -0.297,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 445.0
+          }
+        },
+        {
+          "ticker": "GOOG",
+          "signal": "BOTTOM",
+          "sector": "XLC",
+          "price": 280.08,
+          "confidence": 47,
+          "mtf_status": "5m+15m+30m",
+          "rqg_score": 50,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "DeepBelowVWAP2\u03c3",
+            "LowerBandLocation",
+            "RSI2Exhausted",
+            "VolumeExpansion",
+            "SectorNeutral",
+            "MarketNotBearish",
+            "RR>=2",
+            "SellingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 20,
+            "divergence": 6,
+            "volume": 5,
+            "reclaim": 0,
+            "context": 9,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 280.08,
+            "vwap": 285.51,
+            "vwap_z": -8.69,
+            "rsi2": 0.0,
+            "rsi14": 15.7,
+            "macd_hist": -0.1865,
+            "macd_hist_prev": -0.1504,
+            "vol_ratio": 6.04,
+            "rr": 18.52,
+            "vwap_slope_8bars_pct": -0.103,
+            "ema20_slope_8bars_pct": -0.241,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 445.7
+          }
+        },
+        {
+          "ticker": "MO",
+          "signal": "BOTTOM",
+          "sector": "XLP",
+          "price": 78.93,
+          "confidence": 63,
+          "mtf_status": "5m+15m+30m+60m",
+          "rqg_score": 46,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "LowerBandLocation",
+            "RSI2Exhausted",
+            "VolumeExpansion",
+            "ReclaimedVWAP",
+            "WeakSectorButStockOverride",
+            "MarketNotBearish",
+            "PositiveRelativeStrength",
+            "RR>=2",
+            "SellingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 8,
+            "divergence": 6,
+            "volume": 5,
+            "reclaim": 4,
+            "context": 13,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 78.93,
+            "vwap": 78.39,
+            "vwap_z": 4.51,
+            "rsi2": 0.0,
+            "rsi14": 32.5,
+            "macd_hist": -0.0298,
+            "macd_hist_prev": -0.0092,
+            "vol_ratio": 5.98,
+            "rr": 6.16,
+            "vwap_slope_8bars_pct": 0.035,
+            "ema20_slope_8bars_pct": -0.002,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 446.8
+          }
+        },
+        {
+          "ticker": "ROP",
+          "signal": "BOTTOM",
+          "sector": "XLI",
+          "price": 486.6,
+          "confidence": 49,
+          "mtf_status": "5m+15m+30m",
+          "rqg_score": 56,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "DeepBelowVWAP2\u03c3",
+            "LowerBandLocation",
+            "RSI2Exhausted",
+            "VolumeExpansion",
+            "SectorStrong",
+            "MarketNotBearish",
+            "PositiveRelativeStrength",
+            "RR>=2",
+            "SellingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 20,
+            "divergence": 6,
+            "volume": 5,
+            "reclaim": 0,
+            "context": 15,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 486.6,
+            "vwap": 490.71,
+            "vwap_z": -2.51,
+            "rsi2": 0.0,
+            "rsi14": 15.5,
+            "macd_hist": -0.3927,
+            "macd_hist_prev": -0.2685,
+            "vol_ratio": 9.31,
+            "rr": 9.03,
+            "vwap_slope_8bars_pct": -0.056,
+            "ema20_slope_8bars_pct": -0.219,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 447.3
+          }
+        },
+        {
+          "ticker": "EW",
+          "signal": "BOTTOM",
+          "sector": "XLV",
+          "price": 107.04,
+          "confidence": 51,
+          "mtf_status": "5m+15m+30m+60m",
+          "rqg_score": 46,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "LowerBandLocation",
+            "RSI2Exhausted",
+            "VolumeExpansion",
+            "ReclaimedVWAP",
+            "WeakSectorButStockOverride",
+            "MarketNotBearish",
+            "PositiveRelativeStrength",
+            "RR>=2",
+            "SellingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 8,
+            "divergence": 6,
+            "volume": 5,
+            "reclaim": 4,
+            "context": 13,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 107.04,
+            "vwap": 106.71,
+            "vwap_z": 1.62,
+            "rsi2": 0.0,
+            "rsi14": 27.1,
+            "macd_hist": -0.046,
+            "macd_hist_prev": -0.025,
+            "vol_ratio": 6.43,
+            "rr": 10.43,
+            "vwap_slope_8bars_pct": 0.02,
+            "ema20_slope_8bars_pct": -0.104,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 447.7
+          }
+        },
+        {
+          "ticker": "KWEB",
+          "signal": "TOP",
+          "sector": "SPY",
+          "price": 21.84,
+          "confidence": 49,
+          "mtf_status": "5m+15m+30m+60m",
+          "rqg_score": 54,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "DeepAboveVWAP2\u03c3",
+            "UpperBandLocation",
+            "BearishDivergence",
+            "VolumeExpansion",
+            "SectorNeutral",
+            "MarketNotBullish",
+            "RR>=2",
+            "BuyingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 20,
+            "divergence": 10,
+            "volume": 5,
+            "reclaim": 0,
+            "context": 9,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 21.84,
+            "vwap": 21.46,
+            "vwap_z": 15.21,
+            "rsi2": 55.6,
+            "rsi14": 61.3,
+            "macd_hist": 0.0002,
+            "macd_hist_prev": -0.0007,
+            "vol_ratio": 8.11,
+            "rr": 38.38,
+            "vwap_slope_8bars_pct": 0.047,
+            "ema20_slope_8bars_pct": 0.062,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 449.0
+          }
+        },
+        {
+          "ticker": "ACLS",
+          "signal": "TOP",
+          "sector": "SPY",
+          "price": 103.42,
+          "confidence": 58,
+          "mtf_status": "5m+15m+30m",
+          "rqg_score": 45,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "UpperBandLocation",
+            "RSI2ExhaustedHigh",
+            "VolumeExpansion",
+            "LostVWAP",
+            "SectorNeutral",
+            "MarketNotBullish",
+            "NegativeRelativeStrength",
+            "RR>=2",
+            "BuyingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 8,
+            "divergence": 6,
+            "volume": 5,
+            "reclaim": 4,
+            "context": 12,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 103.42,
+            "vwap": 105.37,
+            "vwap_z": -6.24,
+            "rsi2": 100.0,
+            "rsi14": 70.6,
+            "macd_hist": 0.0495,
+            "macd_hist_prev": 0.0102,
+            "vol_ratio": 3.95,
+            "rr": 9.52,
+            "vwap_slope_8bars_pct": -0.11,
+            "ema20_slope_8bars_pct": 0.062,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 452.1
+          }
+        },
+        {
+          "ticker": "AMBA",
+          "signal": "TOP",
+          "sector": "SPY",
+          "price": 32.14,
+          "confidence": 55,
+          "mtf_status": "5m+15m+30m",
+          "rqg_score": 29,
+          "rqg_label": "REJECT_LOW_QUALITY",
+          "rqg_reasons": [
+            "UpperBandLocation",
+            "VolumeExpansion",
+            "LostVWAP",
+            "SectorNeutral",
+            "MarketNotBullish",
+            "NegativeRelativeStrength"
+          ],
+          "rqg_buckets": {
+            "location": 8,
+            "divergence": 0,
+            "volume": 5,
+            "reclaim": 4,
+            "context": 12,
+            "risk_reward": 0
+          },
+          "rqg_details": {
+            "price": 32.14,
+            "vwap": 34.41,
+            "vwap_z": -23.99,
+            "rsi2": 58.8,
+            "rsi14": 59.2,
+            "macd_hist": 0.0029,
+            "macd_hist_prev": -0.0011,
+            "vol_ratio": 3.97,
+            "rr": 0.91,
+            "vwap_slope_8bars_pct": -0.284,
+            "ema20_slope_8bars_pct": -0.002,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 452.3
+          }
+        },
+        {
+          "ticker": "UPST",
+          "signal": "TOP",
+          "sector": "SPY",
+          "price": 17.39,
+          "confidence": 40,
+          "mtf_status": "5m+15m+30m",
+          "rqg_score": 60,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "DeepAboveVWAP2\u03c3",
+            "UpperBandLocation",
+            "BearishDivergence",
+            "RSI2ExhaustedHigh",
+            "VolumeExpansion",
+            "SectorNeutral",
+            "MarketNotBullish",
+            "RR>=2",
+            "BuyingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 20,
+            "divergence": 16,
+            "volume": 5,
+            "reclaim": 0,
+            "context": 9,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 17.39,
+            "vwap": 16.98,
+            "vwap_z": 2.39,
+            "rsi2": 100.0,
+            "rsi14": 66.3,
+            "macd_hist": 0.0038,
+            "macd_hist_prev": -0.0007,
+            "vol_ratio": 7.2,
+            "rr": 27.44,
+            "vwap_slope_8bars_pct": 0.1,
+            "ema20_slope_8bars_pct": 0.329,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 452.9
+          }
+        },
+        {
+          "ticker": "LPLA",
+          "signal": "TOP",
+          "sector": "SPY",
+          "price": 267.6,
+          "confidence": 59,
+          "mtf_status": "5m+15m+30m+60m",
+          "rqg_score": 39,
+          "rqg_label": "WATCH_ONLY",
+          "rqg_reasons": [
+            "UpperBandLocation",
+            "VolumeExpansion",
+            "LostVWAP",
+            "SectorNeutral",
+            "MarketNotBullish",
+            "NegativeRelativeStrength",
+            "RR>=2"
+          ],
+          "rqg_buckets": {
+            "location": 8,
+            "divergence": 0,
+            "volume": 5,
+            "reclaim": 4,
+            "context": 12,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 267.6,
+            "vwap": 271.58,
+            "vwap_z": -2.72,
+            "rsi2": 52.2,
+            "rsi14": 63.7,
+            "macd_hist": 0.0705,
+            "macd_hist_prev": 0.0116,
+            "vol_ratio": 6.43,
+            "rr": 3.97,
+            "vwap_slope_8bars_pct": -0.172,
+            "ema20_slope_8bars_pct": 0.159,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 453.0
+          }
+        },
+        {
+          "ticker": "LI",
+          "signal": "BOTTOM",
+          "sector": "SPY",
+          "price": 10.71,
+          "confidence": 45,
+          "mtf_status": "5m+15m+30m+60m",
+          "rqg_score": 50,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "rqg_reasons": [
+            "DeepBelowVWAP2\u03c3",
+            "LowerBandLocation",
+            "RSI2Exhausted",
+            "VolumeExpansion",
+            "SectorNeutral",
+            "MarketNotBearish",
+            "RR>=2",
+            "SellingStillExpanding"
+          ],
+          "rqg_buckets": {
+            "location": 20,
+            "divergence": 6,
+            "volume": 5,
+            "reclaim": 0,
+            "context": 9,
+            "risk_reward": 10
+          },
+          "rqg_details": {
+            "price": 10.71,
+            "vwap": 11.4,
+            "vwap_z": -17.19,
+            "rsi2": 0.0,
+            "rsi14": 3.8,
+            "macd_hist": -0.0104,
+            "macd_hist_prev": -0.0074,
+            "vol_ratio": 7.95,
+            "rr": 57.19,
+            "vwap_slope_8bars_pct": -0.322,
+            "ema20_slope_8bars_pct": -0.211,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 453.4
+          }
+        },
+        {
+          "ticker": "C",
+          "signal": "TOP",
+          "sector": "SPY",
+          "price": 113.34,
+          "confidence": 72,
+          "mtf_status": "5m+15m+30m",
+          "rqg_score": 35,
+          "rqg_label": "WATCH_ONLY",
+          "rqg_reasons": [
+            "BlowoffRedVolume",
+            "BackInsideUpperBand",
+            "LostVWAP",
+            "SectorNeutral",
+            "MarketNotBullish",
+            "NegativeRelativeStrength",
+            "RR>=1.5"
+          ],
+          "rqg_buckets": {
+            "location": 0,
+            "divergence": 0,
+            "volume": 8,
+            "reclaim": 8,
+            "context": 12,
+            "risk_reward": 7
+          },
+          "rqg_details": {
+            "price": 113.34,
+            "vwap": 115.75,
+            "vwap_z": -4.5,
+            "rsi2": 70.5,
+            "rsi14": 60.2,
+            "macd_hist": 0.0991,
+            "macd_hist_prev": 0.094,
+            "vol_ratio": 2.25,
+            "rr": 1.97,
+            "vwap_slope_8bars_pct": -0.112,
+            "ema20_slope_8bars_pct": 0.032,
+            "source": "yfinance",
+            "latest": "2026-12-08 03:55:00 PM ET",
+            "age_min": 453.6
+          }
+        }
+      ],
+      "sectors": [
+        {
+          "sector": "XLI",
+          "strength": "STRONG",
+          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.314%; sector recent=+0.443%, SPY recent=+0.129%; whole-day sector=+0.102% vs SPY=+0.135%",
+          "diff": 0.314,
+          "sector_return": 0.443,
+          "spy_return": 0.129,
+          "session_return": 0.102,
+          "session_spy_return": 0.135,
+          "close": 166.77000427246094,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLK",
+          "strength": "STRONG",
+          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.205%; sector recent=+0.333%, SPY recent=+0.129%; whole-day sector=+0.232% vs SPY=+0.135%",
+          "diff": 0.205,
+          "sector_return": 0.333,
+          "spy_return": 0.129,
+          "session_return": 0.232,
+          "session_spy_return": 0.135,
+          "close": 159.52999877929688,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLF",
+          "strength": "STRONG",
+          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.174%; sector recent=+0.303%, SPY recent=+0.129%; whole-day sector=+0.160% vs SPY=+0.135%",
+          "diff": 0.174,
+          "sector_return": 0.303,
+          "spy_return": 0.129,
+          "session_return": 0.16,
+          "session_spy_return": 0.135,
+          "close": 56.349998474121094,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.9,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLY",
+          "strength": "STRONG",
+          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.154%; sector recent=+0.282%, SPY recent=+0.129%; whole-day sector=+0.670% vs SPY=+0.135%",
+          "diff": 0.154,
+          "sector_return": 0.282,
+          "spy_return": 0.129,
+          "session_return": 0.67,
+          "session_spy_return": 0.135,
+          "close": 117.19999694824219,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLRE",
+          "strength": "NEUTRAL",
+          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is +0.030%; sector recent=+0.159%, SPY recent=+0.129%; whole-day sector=-0.170% vs SPY=+0.135%",
+          "diff": 0.03,
+          "sector_return": 0.159,
+          "spy_return": 0.129,
+          "session_return": -0.17,
+          "session_spy_return": 0.135,
+          "close": 44.09000015258789,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.9,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLE",
+          "strength": "NEUTRAL",
+          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is +0.023%; sector recent=+0.152%, SPY recent=+0.129%; whole-day sector=+0.208% vs SPY=+0.135%",
+          "diff": 0.023,
+          "sector_return": 0.152,
+          "spy_return": 0.129,
+          "session_return": 0.208,
+          "session_spy_return": 0.135,
+          "close": 62.66999816894531,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLB",
+          "strength": "NEUTRAL",
+          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is -0.021%; sector recent=+0.108%, SPY recent=+0.129%; whole-day sector=-1.112% vs SPY=+0.135%",
+          "diff": -0.021,
+          "sector_return": 0.108,
+          "spy_return": 0.129,
+          "session_return": -1.112,
+          "session_spy_return": 0.135,
+          "close": 51.119998931884766,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLC",
+          "strength": "NEUTRAL",
+          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is -0.075%; sector recent=+0.054%, SPY recent=+0.129%; whole-day sector=+1.223% vs SPY=+0.135%",
+          "diff": -0.075,
+          "sector_return": 0.054,
+          "spy_return": 0.129,
+          "session_return": 1.223,
+          "session_spy_return": 0.135,
+          "close": 111.75,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLU",
+          "strength": "NEUTRAL",
+          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is -0.140%; sector recent=-0.011%, SPY recent=+0.129%; whole-day sector=-0.580% vs SPY=+0.135%",
+          "diff": -0.14,
+          "sector_return": -0.011,
+          "spy_return": 0.129,
+          "session_return": -0.58,
+          "session_spy_return": 0.135,
+          "close": 43.709999084472656,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.9,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLP",
+          "strength": "WEAK",
+          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.172%; sector recent=-0.043%, SPY recent=+0.129%; whole-day sector=-0.005% vs SPY=+0.135%",
+          "diff": -0.172,
+          "sector_return": -0.043,
+          "spy_return": 0.129,
+          "session_return": -0.005,
+          "session_spy_return": 0.135,
+          "close": 92.01000213623047,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLV",
+          "strength": "WEAK",
+          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.436%; sector recent=-0.307%, SPY recent=+0.129%; whole-day sector=-0.200% vs SPY=+0.135%",
+          "diff": -0.436,
+          "sector_return": -0.307,
+          "spy_return": 0.129,
+          "session_return": -0.2,
+          "session_spy_return": 0.135,
+          "close": 185.0800018310547,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        }
+      ],
+      "rqg_gate": true,
+      "rqg_threshold": 40,
+      "leaders_recent": [
+        {
+          "sector": "XLI",
+          "strength": "STRONG",
+          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.314%; sector recent=+0.443%, SPY recent=+0.129%; whole-day sector=+0.102% vs SPY=+0.135%",
+          "diff": 0.314,
+          "sector_return": 0.443,
+          "spy_return": 0.129,
+          "session_return": 0.102,
+          "session_spy_return": 0.135,
+          "close": 166.77000427246094,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLK",
+          "strength": "STRONG",
+          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.205%; sector recent=+0.333%, SPY recent=+0.129%; whole-day sector=+0.232% vs SPY=+0.135%",
+          "diff": 0.205,
+          "sector_return": 0.333,
+          "spy_return": 0.129,
+          "session_return": 0.232,
+          "session_spy_return": 0.135,
+          "close": 159.52999877929688,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLF",
+          "strength": "STRONG",
+          "reason": "STRONG because recent 30-bar relative strength vs SPY is +0.174%; sector recent=+0.303%, SPY recent=+0.129%; whole-day sector=+0.160% vs SPY=+0.135%",
+          "diff": 0.174,
+          "sector_return": 0.303,
+          "spy_return": 0.129,
+          "session_return": 0.16,
+          "session_spy_return": 0.135,
+          "close": 56.349998474121094,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.9,
+          "source": "yfinance"
+        }
+      ],
+      "laggards_recent": [
+        {
+          "sector": "XLU",
+          "strength": "NEUTRAL",
+          "reason": "NEUTRAL because recent 30-bar relative strength vs SPY is -0.140%; sector recent=-0.011%, SPY recent=+0.129%; whole-day sector=-0.580% vs SPY=+0.135%",
+          "diff": -0.14,
+          "sector_return": -0.011,
+          "spy_return": 0.129,
+          "session_return": -0.58,
+          "session_spy_return": 0.135,
+          "close": 43.709999084472656,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.9,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLP",
+          "strength": "WEAK",
+          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.172%; sector recent=-0.043%, SPY recent=+0.129%; whole-day sector=-0.005% vs SPY=+0.135%",
+          "diff": -0.172,
+          "sector_return": -0.043,
+          "spy_return": 0.129,
+          "session_return": -0.005,
+          "session_spy_return": 0.135,
+          "close": 92.01000213623047,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        },
+        {
+          "sector": "XLV",
+          "strength": "WEAK",
+          "reason": "WEAK because recent 30-bar relative strength vs SPY is -0.436%; sector recent=-0.307%, SPY recent=+0.129%; whole-day sector=-0.200% vs SPY=+0.135%",
+          "diff": -0.436,
+          "sector_return": -0.307,
+          "spy_return": 0.129,
+          "session_return": -0.2,
+          "session_spy_return": 0.135,
+          "close": 185.0800018310547,
+          "latest": "2026-12-08 03:55:00 PM ET",
+          "age_min": 444.8,
+          "source": "yfinance"
+        }
+      ],
+      "previous_scan_time": "2026-12-08 09:52:14 PM ET",
+      "near_miss": [
+        {
+          "ticker": "SYK",
+          "signal": "TOP",
+          "c5": 99,
+          "sector": "XLV",
+          "sector_strength": "WEAK",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "price": 305.72,
+          "rqg_score": 0,
+          "rqg_label": "NOT_REACHED",
+          "quality": "**",
+          "mtf_status": "partial"
+        },
+        {
+          "ticker": "ITB",
+          "signal": "TOP",
+          "c5": 90,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "price": 92.26,
+          "rqg_score": 0,
+          "rqg_label": "NOT_REACHED",
+          "quality": "**",
+          "mtf_status": "partial"
+        },
+        {
+          "ticker": "MDB",
+          "signal": "TOP",
+          "c5": 90,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "price": 268.73,
+          "rqg_score": 0,
+          "rqg_label": "NOT_REACHED",
+          "quality": "**",
+          "mtf_status": "partial"
+        },
+        {
+          "ticker": "POWI",
+          "signal": "TOP",
+          "c5": 90,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "price": 40.19,
+          "rqg_score": 0,
+          "rqg_label": "NOT_REACHED",
+          "quality": "**",
+          "mtf_status": "partial"
+        },
+        {
+          "ticker": "REMX",
+          "signal": "TOP",
+          "c5": 84,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "price": 44.84,
+          "rqg_score": 0,
+          "rqg_label": "NOT_REACHED",
+          "quality": "*",
+          "mtf_status": "partial"
+        },
+        {
+          "ticker": "PSX",
+          "signal": "TOP",
+          "c5": 78,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "5m+15m_30m_NO_MATCH",
+          "price": 247.07,
+          "rqg_score": 0,
+          "rqg_label": "NOT_REACHED",
+          "quality": "*",
+          "mtf_status": "partial"
+        },
+        {
+          "ticker": "MO",
+          "signal": "BOTTOM",
+          "c5": 63,
+          "sector": "XLP",
+          "sector_strength": "WEAK",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 78.93,
+          "rqg_score": 46,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m+60m"
+        },
+        {
+          "ticker": "ACLS",
+          "signal": "TOP",
+          "c5": 58,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 103.42,
+          "rqg_score": 45,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m"
+        },
+        {
+          "ticker": "EW",
+          "signal": "BOTTOM",
+          "c5": 51,
+          "sector": "XLV",
+          "sector_strength": "WEAK",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 107.04,
+          "rqg_score": 46,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m+60m"
+        },
+        {
+          "ticker": "ROP",
+          "signal": "BOTTOM",
+          "c5": 49,
+          "sector": "XLI",
+          "sector_strength": "STRONG",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 486.6,
+          "rqg_score": 56,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m"
+        },
+        {
+          "ticker": "KWEB",
+          "signal": "TOP",
+          "c5": 49,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 21.84,
+          "rqg_score": 54,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m+60m"
+        },
+        {
+          "ticker": "GOOG",
+          "signal": "BOTTOM",
+          "c5": 47,
+          "sector": "XLC",
+          "sector_strength": "NEUTRAL",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 280.08,
+          "rqg_score": 50,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m"
+        },
+        {
+          "ticker": "LI",
+          "signal": "BOTTOM",
+          "c5": 45,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 10.71,
+          "rqg_score": 50,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m+60m"
+        },
+        {
+          "ticker": "UPST",
+          "signal": "TOP",
+          "c5": 40,
+          "sector": "SPY",
+          "sector_strength": "?",
+          "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+          "price": 17.39,
+          "rqg_score": 60,
+          "rqg_label": "REJECT_TREND_DANGER",
+          "quality": "*",
+          "mtf_status": "5m+15m+30m"
+        }
+      ],
+      "near_miss_count": 14,
+      "engine_reliability": {
+        "version": "github-engine-reliability-r1",
+        "cache_hits": 379,
+        "download_cache_misses": 1201,
+        "cache_ttl_seconds": 30,
+        "scan_seconds": 630.48,
         "strategy_thresholds_changed": false,
         "confirmation_policy": "LEGACY_UNCHANGED",
         "vwap_policy": "LEGACY_CUMULATIVE_UNCHANGED",
