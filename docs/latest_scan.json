@@ -1,9 +1,9 @@
 {
-  "scan_time": "2026-12-29 07:57:59 PM ET",
+  "scan_time": "2026-12-29 08:14:25 PM ET",
   "regime": "BULLISH",
   "spy_rsi": 63.72639956913318,
   "total_alerts": 49,
-  "blocked": 1,
+  "blocked": 2,
   "stocks_scanned": 386,
   "near_miss": [
     {
@@ -18,6 +18,19 @@
       "rqg_label": "NOT_REACHED",
       "quality": "**",
       "mtf_status": "partial"
+    },
+    {
+      "ticker": "NKE",
+      "signal": "BOTTOM",
+      "c5": 80,
+      "sector": "XLY",
+      "sector_strength": "STRONG",
+      "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+      "price": 33.42,
+      "rqg_score": 48,
+      "rqg_label": "REJECT_TREND_DANGER",
+      "quality": "**",
+      "mtf_status": "5m+15m+30m"
     },
     {
       "ticker": "EWY",
@@ -46,12 +59,12 @@
       "mtf_status": "5m+15m+30m"
     }
   ],
-  "near_miss_count": 3,
+  "near_miss_count": 4,
   "alerts": [
     {
       "ticker": "WMT",
       "signal": "BOTTOM",
-      "confidence": 54,
+      "confidence": 57,
       "alert_price": 124.6,
       "rsi": 64.7,
       "mfi": 69.6,
@@ -61,15 +74,15 @@
       "sector": "XLP",
       "sector_strength": "NEUTRAL",
       "setup_type": "HYBRID",
-      "trend_3d": 1.02,
-      "trend_5d": 2.42,
+      "trend_3d": 1.13,
+      "trend_5d": 2.09,
       "volume_expansion": 0.62,
       "signals": [
         "MACD+",
         "BBBounce",
         "BuyVol=61%",
         "VolSpk",
-        "RQG=49/VALID_REVERSAL",
+        "RQG=46/VALID_REVERSAL",
         "RQG_LowerBandLocation",
         "RQG_MACDHistImproving",
         "RQG_CapitulationGreenVolume",
@@ -77,10 +90,10 @@
       ],
       "mtf_status": "5m+15m+30m+60m",
       "c5": 43,
-      "c15": 85,
+      "c15": 96,
       "c30": 48,
       "c60": 43,
-      "rqg_score": 49,
+      "rqg_score": 46,
       "rqg_label": "VALID_REVERSAL",
       "rqg_reasons": [
         "LowerBandLocation",
@@ -91,15 +104,14 @@
         "BackInsideLowerBand",
         "ReclaimedVWAP",
         "SectorNeutral",
-        "MarketNotBearish",
-        "PositiveRelativeStrength"
+        "MarketNotBearish"
       ],
       "rqg_buckets": {
         "location": 8,
         "divergence": 4,
         "volume": 13,
         "reclaim": 12,
-        "context": 12,
+        "context": 9,
         "risk_reward": 0
       },
       "rqg_details": {
@@ -116,9 +128,9 @@
         "ema20_slope_8bars_pct": 0.039,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.3
+        "age_min": 260.9
       },
-      "time": "2026-12-29 07:59:15 PM ET",
+      "time": "2026-12-29 08:15:52 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -137,9 +149,9 @@
       "regime": "BULLISH",
       "sector": "XLC",
       "sector_strength": "NEUTRAL",
-      "setup_type": "REVERSAL",
-      "trend_3d": -2.66,
-      "trend_5d": -0.06,
+      "setup_type": "HYBRID",
+      "trend_3d": 2.21,
+      "trend_5d": 4.99,
       "volume_expansion": 0.62,
       "signals": [
         "StochX",
@@ -149,7 +161,7 @@
         "HL",
         "MFI=17",
         "Hammer",
-        "RQG=57/VALID_REVERSAL",
+        "RQG=60/VALID_REVERSAL",
         "RQG_DeepBelowVWAP2\u03c3",
         "RQG_LowerBandLocation",
         "RQG_RSI2Exhausted",
@@ -160,7 +172,7 @@
       "c15": 76,
       "c30": 66,
       "c60": 59,
-      "rqg_score": 57,
+      "rqg_score": 60,
       "rqg_label": "VALID_REVERSAL",
       "rqg_reasons": [
         "DeepBelowVWAP2\u03c3",
@@ -170,6 +182,7 @@
         "BackInsideLowerBand",
         "SectorNeutral",
         "MarketNotBearish",
+        "PositiveRelativeStrength",
         "RR>=2"
       ],
       "rqg_buckets": {
@@ -177,7 +190,7 @@
         "divergence": 6,
         "volume": 8,
         "reclaim": 4,
-        "context": 9,
+        "context": 12,
         "risk_reward": 10
       },
       "rqg_details": {
@@ -194,9 +207,9 @@
         "ema20_slope_8bars_pct": -0.152,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.9
+        "age_min": 261.5
       },
-      "time": "2026-12-29 07:59:51 PM ET",
+      "time": "2026-12-29 08:16:27 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -206,7 +219,7 @@
     {
       "ticker": "CMCSA",
       "signal": "BOTTOM",
-      "confidence": 75,
+      "confidence": 73,
       "alert_price": 27.53,
       "rsi": 50.5,
       "mfi": 72.4,
@@ -216,8 +229,8 @@
       "sector": "XLC",
       "sector_strength": "NEUTRAL",
       "setup_type": "LEADERSHIP",
-      "trend_3d": 1.51,
-      "trend_5d": 4.88,
+      "trend_3d": 2.23,
+      "trend_5d": 3.42,
       "volume_expansion": 0.56,
       "signals": [
         "Trend3d+",
@@ -225,7 +238,6 @@
         "Trend5d+",
         "StrongTrend5d",
         "RS3d+",
-        "RS5d+",
         "RSI_Trend",
         "MACD_Momentum",
         "AboveVWAP",
@@ -242,7 +254,7 @@
       "c5": 100,
       "c15": 54,
       "c30": 48,
-      "c60": 100,
+      "c60": 93,
       "rqg_score": 49,
       "rqg_label": "VALID_REVERSAL",
       "rqg_reasons": [
@@ -279,9 +291,9 @@
         "ema20_slope_8bars_pct": -0.024,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.9
+        "age_min": 261.5
       },
-      "time": "2026-12-29 07:59:55 PM ET",
+      "time": "2026-12-29 08:16:31 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -361,14 +373,18 @@
         "ema20_slope_8bars_pct": 0.041,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 245.1
+        "age_min": 261.7
       },
-      "time": "2026-12-29 08:00:05 PM ET",
+      "time": "2026-12-29 08:16:42 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 163.08,
+      "pnl": -0.01,
+      "pnl_pct": -0.01,
+      "change_pct": -0.01
     },
     {
       "ticker": "ADI",
@@ -438,18 +454,14 @@
         "ema20_slope_8bars_pct": 0.023,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 245.3
+        "age_min": 261.9
       },
-      "time": "2026-12-29 08:00:16 PM ET",
+      "time": "2026-12-29 08:16:55 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 358.64,
-      "pnl": -0.12,
-      "pnl_pct": -0.03,
-      "change_pct": -0.03
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "AMT",
@@ -520,9 +532,9 @@
         "ema20_slope_8bars_pct": -0.059,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 245.4
+        "age_min": 262.0
       },
-      "time": "2026-12-29 08:00:23 PM ET",
+      "time": "2026-12-29 08:17:02 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -597,9 +609,9 @@
         "ema20_slope_8bars_pct": 0.023,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 245.8
+        "age_min": 262.5
       },
-      "time": "2026-12-29 08:00:46 PM ET",
+      "time": "2026-12-29 08:17:28 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -676,14 +688,18 @@
         "ema20_slope_8bars_pct": -0.119,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 245.9
+        "age_min": 262.6
       },
-      "time": "2026-12-29 08:00:56 PM ET",
+      "time": "2026-12-29 08:17:39 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 67.37,
+      "pnl": -0.02,
+      "pnl_pct": -0.03,
+      "change_pct": -0.03
     },
     {
       "ticker": "FAST",
@@ -758,14 +774,18 @@
         "ema20_slope_8bars_pct": 0.072,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.0
+        "age_min": 262.8
       },
-      "time": "2026-12-29 08:01:02 PM ET",
+      "time": "2026-12-29 08:17:46 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 52.4,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "change_pct": 0.0
     },
     {
       "ticker": "CPRT",
@@ -841,9 +861,9 @@
         "ema20_slope_8bars_pct": 0.014,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.1
+        "age_min": 262.9
       },
-      "time": "2026-12-29 08:01:07 PM ET",
+      "time": "2026-12-29 08:17:53 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -925,14 +945,18 @@
         "ema20_slope_8bars_pct": 0.075,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.3
+        "age_min": 263.0
       },
-      "time": "2026-12-29 08:01:16 PM ET",
+      "time": "2026-12-29 08:18:01 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 1433.09,
+      "pnl": 0.49,
+      "pnl_pct": 0.03,
+      "change_pct": 0.03
     },
     {
       "ticker": "DXCM",
@@ -1008,14 +1032,18 @@
         "ema20_slope_8bars_pct": 0.047,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.3
+        "age_min": 263.1
       },
-      "time": "2026-12-29 08:01:21 PM ET",
+      "time": "2026-12-29 08:18:08 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 82.13,
+      "pnl": 0.01,
+      "pnl_pct": 0.01,
+      "change_pct": 0.01
     },
     {
       "ticker": "A",
@@ -1085,18 +1113,14 @@
         "ema20_slope_8bars_pct": -0.02,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.4
+        "age_min": 263.2
       },
-      "time": "2026-12-29 08:01:25 PM ET",
+      "time": "2026-12-29 08:18:13 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 185.13,
-      "pnl": 0.03,
-      "pnl_pct": 0.02,
-      "change_pct": 0.02
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "IDXX",
@@ -1168,9 +1192,9 @@
         "ema20_slope_8bars_pct": -0.019,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.5
+        "age_min": 263.3
       },
-      "time": "2026-12-29 08:01:29 PM ET",
+      "time": "2026-12-29 08:18:18 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1250,9 +1274,9 @@
         "ema20_slope_8bars_pct": 0.021,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.6
+        "age_min": 263.5
       },
-      "time": "2026-12-29 08:01:37 PM ET",
+      "time": "2026-12-29 08:18:28 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1333,9 +1357,9 @@
         "ema20_slope_8bars_pct": 0.1,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.7
+        "age_min": 263.6
       },
-      "time": "2026-12-29 08:01:42 PM ET",
+      "time": "2026-12-29 08:18:34 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1419,9 +1443,9 @@
         "ema20_slope_8bars_pct": 0.048,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.8
+        "age_min": 263.7
       },
-      "time": "2026-12-29 08:01:49 PM ET",
+      "time": "2026-12-29 08:18:41 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1504,9 +1528,9 @@
         "ema20_slope_8bars_pct": -0.021,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 246.9
+        "age_min": 263.9
       },
-      "time": "2026-12-29 08:01:56 PM ET",
+      "time": "2026-12-29 08:18:51 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1585,9 +1609,9 @@
         "ema20_slope_8bars_pct": -0.09,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.0
+        "age_min": 263.9
       },
-      "time": "2026-12-29 08:02:00 PM ET",
+      "time": "2026-12-29 08:18:56 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1661,9 +1685,9 @@
         "ema20_slope_8bars_pct": -0.387,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.1
+        "age_min": 264.0
       },
-      "time": "2026-12-29 08:02:04 PM ET",
+      "time": "2026-12-29 08:19:01 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1747,9 +1771,9 @@
         "ema20_slope_8bars_pct": -0.009,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.3
+        "age_min": 264.2
       },
-      "time": "2026-12-29 08:02:17 PM ET",
+      "time": "2026-12-29 08:19:13 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1826,9 +1850,9 @@
         "ema20_slope_8bars_pct": -0.034,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.4
+        "age_min": 264.3
       },
-      "time": "2026-12-29 08:02:23 PM ET",
+      "time": "2026-12-29 08:19:19 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1905,9 +1929,9 @@
         "ema20_slope_8bars_pct": -0.003,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.6
+        "age_min": 264.5
       },
-      "time": "2026-12-29 08:02:36 PM ET",
+      "time": "2026-12-29 08:19:32 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -1986,9 +2010,9 @@
         "ema20_slope_8bars_pct": -0.028,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.7
+        "age_min": 264.6
       },
-      "time": "2026-12-29 08:02:40 PM ET",
+      "time": "2026-12-29 08:19:37 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2065,9 +2089,9 @@
         "ema20_slope_8bars_pct": -0.012,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.8
+        "age_min": 264.8
       },
-      "time": "2026-12-29 08:02:50 PM ET",
+      "time": "2026-12-29 08:19:48 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2148,9 +2172,9 @@
         "ema20_slope_8bars_pct": -0.04,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 247.9
+        "age_min": 264.9
       },
-      "time": "2026-12-29 08:02:54 PM ET",
+      "time": "2026-12-29 08:19:53 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2224,9 +2248,9 @@
         "ema20_slope_8bars_pct": 0.009,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 248.0
+        "age_min": 265.0
       },
-      "time": "2026-12-29 08:03:00 PM ET",
+      "time": "2026-12-29 08:20:00 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2308,18 +2332,14 @@
         "ema20_slope_8bars_pct": -0.092,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 248.2
+        "age_min": 265.3
       },
-      "time": "2026-12-29 08:03:13 PM ET",
+      "time": "2026-12-29 08:20:15 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 71.18,
-      "pnl": 0.03,
-      "pnl_pct": 0.04,
-      "change_pct": 0.04
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "EPI",
@@ -2390,9 +2410,9 @@
         "ema20_slope_8bars_pct": -0.026,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 248.3
+        "age_min": 265.3
       },
-      "time": "2026-12-29 08:03:18 PM ET",
+      "time": "2026-12-29 08:20:20 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2469,9 +2489,9 @@
         "ema20_slope_8bars_pct": -0.031,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 248.4
+        "age_min": 265.4
       },
-      "time": "2026-12-29 08:03:23 PM ET",
+      "time": "2026-12-29 08:20:25 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2549,14 +2569,18 @@
         "ema20_slope_8bars_pct": -0.114,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 248.5
+        "age_min": 265.5
       },
-      "time": "2026-12-29 08:03:28 PM ET",
+      "time": "2026-12-29 08:20:32 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 37.2,
+      "pnl": 0.04,
+      "pnl_pct": 0.11,
+      "change_pct": 0.11
     },
     {
       "ticker": "DPST",
@@ -2627,9 +2651,9 @@
         "ema20_slope_8bars_pct": -0.083,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 248.7
+        "age_min": 265.8
       },
-      "time": "2026-12-29 08:03:44 PM ET",
+      "time": "2026-12-29 08:20:48 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2711,18 +2735,14 @@
         "ema20_slope_8bars_pct": -0.05,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.1
+        "age_min": 266.2
       },
-      "time": "2026-12-29 08:04:07 PM ET",
+      "time": "2026-12-29 08:21:09 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 4.74,
-      "pnl": 0.0,
-      "pnl_pct": 0.0,
-      "change_pct": 0.0
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "RIOT",
@@ -2798,18 +2818,14 @@
         "ema20_slope_8bars_pct": 0.009,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.2
+        "age_min": 266.2
       },
-      "time": "2026-12-29 08:04:11 PM ET",
+      "time": "2026-12-29 08:21:13 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 17.81,
-      "pnl": -0.01,
-      "pnl_pct": -0.06,
-      "change_pct": -0.06
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "COIN",
@@ -2884,9 +2900,9 @@
         "ema20_slope_8bars_pct": 0.131,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.3
+        "age_min": 266.3
       },
-      "time": "2026-12-29 08:04:15 PM ET",
+      "time": "2026-12-29 08:21:17 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -2967,18 +2983,14 @@
         "ema20_slope_8bars_pct": 0.049,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.4
+        "age_min": 266.4
       },
-      "time": "2026-12-29 08:04:24 PM ET",
+      "time": "2026-12-29 08:21:25 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 263.13,
-      "pnl": 0.0,
-      "pnl_pct": 0.0,
-      "change_pct": 0.0
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "UBER",
@@ -3047,14 +3059,18 @@
         "ema20_slope_8bars_pct": -0.13,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.5
+        "age_min": 266.5
       },
-      "time": "2026-12-29 08:04:28 PM ET",
+      "time": "2026-12-29 08:21:29 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 58.86,
+      "pnl": -0.02,
+      "pnl_pct": -0.03,
+      "change_pct": -0.03
     },
     {
       "ticker": "FANG",
@@ -3126,9 +3142,9 @@
         "ema20_slope_8bars_pct": 0.009,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.6
+        "age_min": 266.6
       },
-      "time": "2026-12-29 08:04:35 PM ET",
+      "time": "2026-12-29 08:21:36 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3210,9 +3226,9 @@
         "ema20_slope_8bars_pct": -0.092,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.8
+        "age_min": 266.8
       },
-      "time": "2026-12-29 08:04:47 PM ET",
+      "time": "2026-12-29 08:21:49 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3288,9 +3304,9 @@
         "ema20_slope_8bars_pct": 0.109,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 249.9
+        "age_min": 266.9
       },
-      "time": "2026-12-29 08:04:52 PM ET",
+      "time": "2026-12-29 08:21:55 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3367,14 +3383,18 @@
         "ema20_slope_8bars_pct": -0.117,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.0
+        "age_min": 267.0
       },
-      "time": "2026-12-29 08:04:57 PM ET",
+      "time": "2026-12-29 08:22:01 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 37.99,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "change_pct": 0.0
     },
     {
       "ticker": "AFRM",
@@ -3450,9 +3470,9 @@
         "ema20_slope_8bars_pct": 0.021,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.1
+        "age_min": 267.2
       },
-      "time": "2026-12-29 08:05:09 PM ET",
+      "time": "2026-12-29 08:22:14 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3532,18 +3552,14 @@
         "ema20_slope_8bars_pct": 0.428,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.3
+        "age_min": 267.4
       },
-      "time": "2026-12-29 08:05:16 PM ET",
+      "time": "2026-12-29 08:22:23 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 22.12,
-      "pnl": 0.01,
-      "pnl_pct": 0.05,
-      "change_pct": 0.05
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "RUN",
@@ -3618,9 +3634,9 @@
         "ema20_slope_8bars_pct": 0.311,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.4
+        "age_min": 267.5
       },
-      "time": "2026-12-29 08:05:21 PM ET",
+      "time": "2026-12-29 08:22:29 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3697,9 +3713,9 @@
         "ema20_slope_8bars_pct": -0.054,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.5
+        "age_min": 267.6
       },
-      "time": "2026-12-29 08:05:28 PM ET",
+      "time": "2026-12-29 08:22:36 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3784,9 +3800,9 @@
         "ema20_slope_8bars_pct": -0.07,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.5
+        "age_min": 267.7
       },
-      "time": "2026-12-29 08:05:32 PM ET",
+      "time": "2026-12-29 08:22:40 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3863,9 +3879,9 @@
         "ema20_slope_8bars_pct": -0.196,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.7
+        "age_min": 267.9
       },
-      "time": "2026-12-29 08:05:40 PM ET",
+      "time": "2026-12-29 08:22:51 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
@@ -3945,18 +3961,14 @@
         "ema20_slope_8bars_pct": -0.129,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.7
+        "age_min": 267.9
       },
-      "time": "2026-12-29 08:05:44 PM ET",
+      "time": "2026-12-29 08:22:56 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
-      "current_price": 79.33,
-      "pnl": 0.0,
-      "pnl_pct": 0.0,
-      "change_pct": 0.0
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
     },
     {
       "ticker": "BAC",
@@ -4024,18 +4036,22 @@
         "ema20_slope_8bars_pct": 0.013,
         "source": "yfinance",
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 250.8
+        "age_min": 268.0
       },
-      "time": "2026-12-29 08:05:49 PM ET",
+      "time": "2026-12-29 08:23:01 PM ET",
       "date": "2026-12-29",
       "result": "PENDING",
       "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
       "engine_version": "github-engine-reliability-r1",
-      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE"
+      "outcome_measurement": "DIRECTIONAL_OBSERVATION_NOT_VALIDATED_TRADE",
+      "current_price": 47.19,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "change_pct": 0.0
     }
   ],
   "summary": {
-    "scan_time": "2026-12-29 07:57:59 PM ET",
+    "scan_time": "2026-12-29 08:14:25 PM ET",
     "date": "2026-12-29",
     "regime": "BULLISH",
     "spy_rsi": 63.7,
@@ -4043,7 +4059,7 @@
     "stocks_scanned": 386,
     "filtered": 184,
     "alerts": 49,
-    "blocked": 1,
+    "blocked": 2,
     "candidates": [
       {
         "ticker": "JNJ",
@@ -4060,15 +4076,6 @@
         "stage": "5m_ONLY_15m_NO_MATCH",
         "c5": 88,
         "price": 138.09
-      },
-      {
-        "ticker": "NKE",
-        "signal": "BOTTOM",
-        "sector": "XLY",
-        "stage": "5m+15m_30m_NO_MATCH",
-        "c5": 74,
-        "c15": 74,
-        "price": 33.42
       },
       {
         "ticker": "TMO",
@@ -4095,6 +4102,15 @@
         "stage": "5m_ONLY_15m_NO_MATCH",
         "c5": 45,
         "price": 156.25
+      },
+      {
+        "ticker": "PFE",
+        "signal": "BOTTOM",
+        "sector": "XLV",
+        "stage": "5m+15m_30m_NO_MATCH",
+        "c5": 62,
+        "c15": 71,
+        "price": 26.67
       },
       {
         "ticker": "AMAT",
@@ -4370,6 +4386,51 @@
     ],
     "blocked_alerts": [
       {
+        "ticker": "NKE",
+        "signal": "BOTTOM",
+        "sector": "XLY",
+        "price": 33.42,
+        "confidence": 80,
+        "mtf_status": "5m+15m+30m",
+        "rqg_score": 48,
+        "rqg_label": "REJECT_TREND_DANGER",
+        "rqg_reasons": [
+          "LowerBandLocation",
+          "RSI2Exhausted",
+          "VolumeExpansion",
+          "ReclaimedVWAP",
+          "SectorStrong",
+          "MarketNotBearish",
+          "PositiveRelativeStrength",
+          "RR>=2",
+          "SellingStillExpanding"
+        ],
+        "rqg_buckets": {
+          "location": 8,
+          "divergence": 6,
+          "volume": 5,
+          "reclaim": 4,
+          "context": 15,
+          "risk_reward": 10
+        },
+        "rqg_details": {
+          "price": 33.42,
+          "vwap": 33.19,
+          "vwap_z": 1.53,
+          "rsi2": 0.0,
+          "rsi14": 22.1,
+          "macd_hist": -0.0135,
+          "macd_hist_prev": -0.0108,
+          "vol_ratio": 1.54,
+          "rr": 13.75,
+          "vwap_slope_8bars_pct": 0.025,
+          "ema20_slope_8bars_pct": -0.156,
+          "source": "yfinance",
+          "latest": "2026-12-29 03:55:00 PM ET",
+          "age_min": 261.1
+        }
+      },
+      {
         "ticker": "BIRK",
         "signal": "BOTTOM",
         "sector": "SPY",
@@ -4411,7 +4472,7 @@
           "ema20_slope_8bars_pct": -0.539,
           "source": "yfinance",
           "latest": "2026-12-29 03:55:00 PM ET",
-          "age_min": 250.1
+          "age_min": 267.2
         }
       }
     ],
@@ -4427,7 +4488,7 @@
         "session_spy_return": -0.274,
         "close": 49.97999954223633,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4441,7 +4502,7 @@
         "session_spy_return": -0.274,
         "close": 118.44999694824219,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.0,
+        "age_min": 260.6,
         "source": "yfinance"
       },
       {
@@ -4455,7 +4516,7 @@
         "session_spy_return": -0.274,
         "close": 43.60499954223633,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4469,7 +4530,7 @@
         "session_spy_return": -0.274,
         "close": 169.1300048828125,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4483,7 +4544,7 @@
         "session_spy_return": -0.274,
         "close": 89.2249984741211,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4497,7 +4558,7 @@
         "session_spy_return": -0.274,
         "close": 63.119998931884766,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4511,7 +4572,7 @@
         "session_spy_return": -0.274,
         "close": 55.95500183105469,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4525,7 +4586,7 @@
         "session_spy_return": -0.274,
         "close": 166.3000030517578,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.0,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4539,7 +4600,7 @@
         "session_spy_return": -0.274,
         "close": 116.0,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4553,7 +4614,7 @@
         "session_spy_return": -0.274,
         "close": 181.7100067138672,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4567,7 +4628,7 @@
         "session_spy_return": -0.274,
         "close": 44.880001068115234,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       }
     ],
@@ -4585,7 +4646,7 @@
         "session_spy_return": -0.274,
         "close": 49.97999954223633,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4599,7 +4660,7 @@
         "session_spy_return": -0.274,
         "close": 118.44999694824219,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.0,
+        "age_min": 260.6,
         "source": "yfinance"
       },
       {
@@ -4613,7 +4674,7 @@
         "session_spy_return": -0.274,
         "close": 43.60499954223633,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       }
     ],
@@ -4629,7 +4690,7 @@
         "session_spy_return": -0.274,
         "close": 116.0,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4643,7 +4704,7 @@
         "session_spy_return": -0.274,
         "close": 181.7100067138672,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       },
       {
@@ -4657,11 +4718,11 @@
         "session_spy_return": -0.274,
         "close": 44.880001068115234,
         "latest": "2026-12-29 03:55:00 PM ET",
-        "age_min": 244.1,
+        "age_min": 260.7,
         "source": "yfinance"
       }
     ],
-    "previous_scan_time": "2026-12-29 07:03:52 PM ET",
+    "previous_scan_time": "2026-12-29 07:57:59 PM ET",
     "near_miss": [
       {
         "ticker": "ARKG",
@@ -4675,6 +4736,19 @@
         "rqg_label": "NOT_REACHED",
         "quality": "**",
         "mtf_status": "partial"
+      },
+      {
+        "ticker": "NKE",
+        "signal": "BOTTOM",
+        "c5": 80,
+        "sector": "XLY",
+        "sector_strength": "STRONG",
+        "stage": "RQG_BLOCKED_REJECT_TREND_DANGER",
+        "price": 33.42,
+        "rqg_score": 48,
+        "rqg_label": "REJECT_TREND_DANGER",
+        "quality": "**",
+        "mtf_status": "5m+15m+30m"
       },
       {
         "ticker": "EWY",
@@ -4703,13 +4777,13 @@
         "mtf_status": "5m+15m+30m"
       }
     ],
-    "near_miss_count": 3,
+    "near_miss_count": 4,
     "engine_reliability": {
       "version": "github-engine-reliability-r1",
-      "cache_hits": 259,
-      "download_cache_misses": 973,
+      "cache_hits": 263,
+      "download_cache_misses": 979,
       "cache_ttl_seconds": 30,
-      "scan_seconds": 470.47,
+      "scan_seconds": 517.66,
       "strategy_thresholds_changed": false,
       "confirmation_policy": "LEGACY_UNCHANGED",
       "vwap_policy": "LEGACY_CUMULATIVE_UNCHANGED",
@@ -4719,106 +4793,106 @@
     },
     "report_context": "HISTORICAL_RESEARCH_NOT_ENTRY_READY",
     "prices": {
-      "PAYX": 114.23,
-      "V": 446.89,
-      "ONTO": 167.19,
-      "IDXX": 729.25,
-      "RIOT": 17.81,
-      "IONS": 26.69,
-      "VZ": 51.45,
-      "VRSK": 214.82,
-      "TECS": 66.13,
-      "SMH": 444.03,
-      "ACN": 230.71,
-      "SQQQ": 39.16,
-      "XLK": 166.3,
-      "OIH": 355.27,
-      "DIOD": 81.0,
-      "NKE": 33.42,
-      "TXN": 292.01,
-      "EWW": 71.18,
-      "ARKK": 75.56,
-      "HOOD": 72.07,
-      "AAPL": 343.4,
-      "CRWD": 263.13,
-      "USB": 53.32,
-      "CIBR": 120.64,
-      "MRVL": 159.62,
-      "DECK": 74.19,
-      "HUBS": 159.32,
-      "BOTZ": 31.36,
-      "ADI": 358.64,
-      "ITA": 75.04,
-      "LNG": 318.12,
-      "JNJ": 259.8,
-      "PLTR": 208.53,
-      "UNP": 293.47,
-      "AME": 241.57,
-      "TRV": 388.22,
-      "CAT": 584.0,
-      "XME": 90.1,
-      "CPRT": 34.09,
-      "TAN": 38.64,
-      "CEG": 278.82,
-      "MTDR": 46.19,
-      "BILI": 11.64,
-      "KO": 94.7,
-      "SRPT": 13.89,
-      "CI": 266.4,
-      "SYK": 295.67,
-      "XLB": 49.98,
-      "META": 722.07,
-      "ENPH": 22.12,
-      "SOFI": 12.78,
-      "PBW": 22.41,
-      "XLE": 63.11,
-      "GPOR": 149.65,
-      "CARR": 50.53,
-      "ARM": 179.79,
-      "WOLF": 25.91,
-      "TSLA": 384.24,
-      "A": 185.13,
-      "TRGP": 320.14,
-      "CSCO": 134.95,
-      "XOP": 167.0,
-      "SDOW": 25.9,
-      "EEM": 56.73,
-      "DPST": 72.3,
-      "PLUG": 1.07,
-      "SITM": 149.89,
-      "WST": 379.02,
-      "MARA": 4.74,
-      "MO": 77.78,
-      "OTIS": 71.58,
-      "DG": 143.97,
-      "BNTX": 82.42,
-      "GS": 813.62,
-      "GE": 354.47,
-      "UPRO": 124.76,
-      "MDLZ": 64.4,
-      "NVDA": 140.11,
-      "PSX": 261.85,
-      "TME": 10.19,
-      "UNG": 9.06,
-      "RBLX": 78.98,
-      "ZM": 88.12,
-      "WFC": 79.33,
+      "MSI": 573.73,
       "ICLN": 14.87,
-      "XLC": 116.02,
-      "MLM": 566.05,
-      "IBKR": 81.66,
+      "GE": 354.47,
+      "XLK": 166.3,
+      "ABBV": 295.04,
+      "ZTS": 82.64,
+      "REGN": 1048.05,
+      "EW": 105.3,
+      "UPRO": 124.76,
+      "PSX": 261.85,
+      "LQD": 102.78,
+      "C": 111.68,
+      "WST": 379.02,
+      "IGF": 65.37,
+      "AMZN": 273.99,
+      "RRC": 46.85,
+      "MTDR": 46.19,
+      "EOG": 150.44,
+      "KWEB": 21.68,
+      "XLI": 169.13,
+      "DRIP": 40.85,
+      "SNDX": 7.72,
+      "GWW": 1433.09,
+      "ISRG": 432.49,
+      "ONTO": 167.19,
+      "ITW": 281.54,
+      "CL": 95.8,
+      "NIO": 2.53,
+      "TAN": 38.64,
+      "SHW": 343.5,
+      "XLY": 118.42,
+      "MRNA": 251.0,
       "MSFT": 461.84,
-      "SEDG": 20.88,
-      "KMB": 101.47,
+      "RSG": 251.84,
+      "XLE": 63.11,
+      "GFS": 37.99,
+      "XLB": 49.98,
+      "VLO": 377.71,
+      "MCHP": 67.37,
       "FANG": 176.65,
-      "TJX": 141.18,
-      "LCID": 2.82,
-      "LLY": 1350.39,
-      "BLK": 1138.94,
-      "LIT": 54.79,
-      "XOM": 162.84,
-      "MA": 683.18,
-      "GOOGL": 285.55
+      "DASH": 174.42,
+      "RBLX": 78.98,
+      "QCOM": 163.08,
+      "XPEV": 9.31,
+      "PFE": 26.67,
+      "CIBR": 120.64,
+      "IWM": 266.58,
+      "INTU": 277.85,
+      "BIDU": 59.39,
+      "AJG": 288.36,
+      "TRGP": 320.14,
+      "BILI": 11.64,
+      "BOTZ": 31.36,
+      "MLM": 566.05,
+      "XHB": 95.21,
+      "URI": 1131.71,
+      "PYPL": 56.49,
+      "MCD": 290.14,
+      "USB": 53.32,
+      "DIS": 135.5,
+      "SOXL": 37.2,
+      "UBER": 58.86,
+      "DXCM": 82.13,
+      "FSLR": 149.6,
+      "SYK": 295.67,
+      "DKNG": 17.9,
+      "IBB": 220.34,
+      "JAZZ": 238.84,
+      "CHRD": 127.79,
+      "AMLP": 51.67,
+      "XBI": 154.72,
+      "TRV": 388.22,
+      "FAST": 52.4,
+      "ARKG": 45.27,
+      "UPS": 115.86,
+      "DPST": 72.3,
+      "AMBA": 31.43,
+      "EEM": 56.73,
+      "MSOS": 2.25,
+      "XYL": 98.19,
+      "JNJ": 259.8,
+      "JETS": 27.77,
+      "NBIX": 163.25,
+      "DHR": 239.68,
+      "NVDA": 140.11,
+      "PCVX": 43.83,
+      "TUR": 28.73,
+      "CASY": 777.71,
+      "KEYS": 302.36,
+      "BAC": 47.19,
+      "ARRY": 4.11,
+      "PAYX": 114.23,
+      "EWC": 57.95,
+      "EWJ": 89.66,
+      "IDXX": 729.25,
+      "ORLY": 90.84,
+      "EWS": 27.24,
+      "DVN": 44.12,
+      "CPRT": 34.09,
+      "MKTX": 167.12
     },
     "pending_total": 39,
     "pending_by_stage": {
@@ -4826,8 +4900,7 @@
       "5m+15m_30m_NO_MATCH": 10
     },
     "pending_by_sector": {
-      "XLV": 5,
-      "XLY": 1,
+      "XLV": 6,
       "XLK": 4,
       "XLP": 1,
       "XLI": 2,
@@ -4837,105 +4910,105 @@
     }
   },
   "prices": {
-    "PAYX": 114.23,
-    "V": 446.89,
-    "ONTO": 167.19,
-    "IDXX": 729.25,
-    "RIOT": 17.81,
-    "IONS": 26.69,
-    "VZ": 51.45,
-    "VRSK": 214.82,
-    "TECS": 66.13,
-    "SMH": 444.03,
-    "ACN": 230.71,
-    "SQQQ": 39.16,
-    "XLK": 166.3,
-    "OIH": 355.27,
-    "DIOD": 81.0,
-    "NKE": 33.42,
-    "TXN": 292.01,
-    "EWW": 71.18,
-    "ARKK": 75.56,
-    "HOOD": 72.07,
-    "AAPL": 343.4,
-    "CRWD": 263.13,
-    "USB": 53.32,
-    "CIBR": 120.64,
-    "MRVL": 159.62,
-    "DECK": 74.19,
-    "HUBS": 159.32,
-    "BOTZ": 31.36,
-    "ADI": 358.64,
-    "ITA": 75.04,
-    "LNG": 318.12,
-    "JNJ": 259.8,
-    "PLTR": 208.53,
-    "UNP": 293.47,
-    "AME": 241.57,
-    "TRV": 388.22,
-    "CAT": 584.0,
-    "XME": 90.1,
-    "CPRT": 34.09,
-    "TAN": 38.64,
-    "CEG": 278.82,
-    "MTDR": 46.19,
-    "BILI": 11.64,
-    "KO": 94.7,
-    "SRPT": 13.89,
-    "CI": 266.4,
-    "SYK": 295.67,
-    "XLB": 49.98,
-    "META": 722.07,
-    "ENPH": 22.12,
-    "SOFI": 12.78,
-    "PBW": 22.41,
-    "XLE": 63.11,
-    "GPOR": 149.65,
-    "CARR": 50.53,
-    "ARM": 179.79,
-    "WOLF": 25.91,
-    "TSLA": 384.24,
-    "A": 185.13,
-    "TRGP": 320.14,
-    "CSCO": 134.95,
-    "XOP": 167.0,
-    "SDOW": 25.9,
-    "EEM": 56.73,
-    "DPST": 72.3,
-    "PLUG": 1.07,
-    "SITM": 149.89,
-    "WST": 379.02,
-    "MARA": 4.74,
-    "MO": 77.78,
-    "OTIS": 71.58,
-    "DG": 143.97,
-    "BNTX": 82.42,
-    "GS": 813.62,
-    "GE": 354.47,
-    "UPRO": 124.76,
-    "MDLZ": 64.4,
-    "NVDA": 140.11,
-    "PSX": 261.85,
-    "TME": 10.19,
-    "UNG": 9.06,
-    "RBLX": 78.98,
-    "ZM": 88.12,
-    "WFC": 79.33,
+    "MSI": 573.73,
     "ICLN": 14.87,
-    "XLC": 116.02,
-    "MLM": 566.05,
-    "IBKR": 81.66,
+    "GE": 354.47,
+    "XLK": 166.3,
+    "ABBV": 295.04,
+    "ZTS": 82.64,
+    "REGN": 1048.05,
+    "EW": 105.3,
+    "UPRO": 124.76,
+    "PSX": 261.85,
+    "LQD": 102.78,
+    "C": 111.68,
+    "WST": 379.02,
+    "IGF": 65.37,
+    "AMZN": 273.99,
+    "RRC": 46.85,
+    "MTDR": 46.19,
+    "EOG": 150.44,
+    "KWEB": 21.68,
+    "XLI": 169.13,
+    "DRIP": 40.85,
+    "SNDX": 7.72,
+    "GWW": 1433.09,
+    "ISRG": 432.49,
+    "ONTO": 167.19,
+    "ITW": 281.54,
+    "CL": 95.8,
+    "NIO": 2.53,
+    "TAN": 38.64,
+    "SHW": 343.5,
+    "XLY": 118.42,
+    "MRNA": 251.0,
     "MSFT": 461.84,
-    "SEDG": 20.88,
-    "KMB": 101.47,
+    "RSG": 251.84,
+    "XLE": 63.11,
+    "GFS": 37.99,
+    "XLB": 49.98,
+    "VLO": 377.71,
+    "MCHP": 67.37,
     "FANG": 176.65,
-    "TJX": 141.18,
-    "LCID": 2.82,
-    "LLY": 1350.39,
-    "BLK": 1138.94,
-    "LIT": 54.79,
-    "XOM": 162.84,
-    "MA": 683.18,
-    "GOOGL": 285.55
+    "DASH": 174.42,
+    "RBLX": 78.98,
+    "QCOM": 163.08,
+    "XPEV": 9.31,
+    "PFE": 26.67,
+    "CIBR": 120.64,
+    "IWM": 266.58,
+    "INTU": 277.85,
+    "BIDU": 59.39,
+    "AJG": 288.36,
+    "TRGP": 320.14,
+    "BILI": 11.64,
+    "BOTZ": 31.36,
+    "MLM": 566.05,
+    "XHB": 95.21,
+    "URI": 1131.71,
+    "PYPL": 56.49,
+    "MCD": 290.14,
+    "USB": 53.32,
+    "DIS": 135.5,
+    "SOXL": 37.2,
+    "UBER": 58.86,
+    "DXCM": 82.13,
+    "FSLR": 149.6,
+    "SYK": 295.67,
+    "DKNG": 17.9,
+    "IBB": 220.34,
+    "JAZZ": 238.84,
+    "CHRD": 127.79,
+    "AMLP": 51.67,
+    "XBI": 154.72,
+    "TRV": 388.22,
+    "FAST": 52.4,
+    "ARKG": 45.27,
+    "UPS": 115.86,
+    "DPST": 72.3,
+    "AMBA": 31.43,
+    "EEM": 56.73,
+    "MSOS": 2.25,
+    "XYL": 98.19,
+    "JNJ": 259.8,
+    "JETS": 27.77,
+    "NBIX": 163.25,
+    "DHR": 239.68,
+    "NVDA": 140.11,
+    "PCVX": 43.83,
+    "TUR": 28.73,
+    "CASY": 777.71,
+    "KEYS": 302.36,
+    "BAC": 47.19,
+    "ARRY": 4.11,
+    "PAYX": 114.23,
+    "EWC": 57.95,
+    "EWJ": 89.66,
+    "IDXX": 729.25,
+    "ORLY": 90.84,
+    "EWS": 27.24,
+    "DVN": 44.12,
+    "CPRT": 34.09,
+    "MKTX": 167.12
   }
 }
